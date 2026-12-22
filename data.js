@@ -161,9 +161,8 @@ const QUESTION_AUDIO_DATA = {
   ]
 };
 
-// ▼ 아래 블록을 기존 HTML 파일의 `const EMBEDDED_VERBATIM_ANSWERS = { ... };` 전체로 덮어쓰세요.
 const EMBEDDED_VERBATIM_ANSWERS = {
-    // 기출문제 전체(구조기술 30문항 + 응급처치 27문항) 100% 원문 답안 내장
+  // 기출문제 전체(구조기술 30문항 + 응급처치 27문항) 100% 원문 답안 내장
 
       // =======================================================================
 
@@ -411,7 +410,9 @@ const EMBEDDED_VERBATIM_ANSWERS = {
 
 ● 매듭 설명 및 시연
 
-● 실제 활용법 예시 및 하중 분산 주의사항: 실제 현장에서는 첫째, 수직 맨홀이나 좁은 수직 공간 진입 및 요구조자 구출 시 인양용으로 활용합니다. 둘째, 확보물이 없는 완만한 경사면에서 3명 이상이 한 줄 로프를 잡고 이동할 때 중간 대원이 두 고리를 어깨와 허리에 각각 걸어 로프 이탈을 방지합니다. 셋째, 전용 구조 하네스가 없는 긴급 상황에서 헬기 인양이나 부상자 견인용 임시 하네스 대체 수단으로 활용합니다. 이때 로프 구조에서는 상체나 하체 어느 한쪽에만 체중이 쏠려서는 절대 안 되며, 반드시 상·하체에 무게가 고르게 분산되도록 결착해야 합니다. 양쪽 허벅지에 각각 한 고리씩 끼워 넣는 방식은 하네스가 없을 때 임시로 대체하는 방법이지만(두 다리를 한꺼번에 끼우면 이탈 위험이 있어 금물), 하체에만 무게가 실리면 무게중심이 상체에 남아 인양 중 거꾸로 뒤집어질 위험이 매우 크므로 반드시 카라비너나 보조 로프로 상체(가슴·어깨)를 함께 연결해 자세를 안정시켜야 합니다. 반대로 상체(겨드랑이·가슴)에만 매달아 인양하면 전신 하중이 척추에 집중되어 흉부 압박과 척추 신경 손상(하반신 마비 등)을 유발할 수 있으므로, 두 고리를 상·하체에 나누어 지지하거나 허벅지 고리와 상체 보조 지지를 병행해 하중을 균등하게 분산해야 합니다. ('두겹 고정 매듭')
+● 실제 활용법 예시
+
+실제 현장에서는 첫째, 수직 맨홀이나 좁은 수직 공간 진입 및 요구조자 구출 시 인양용으로 활용합니다. 둘째, 확보물이 없는 완만한 경사면에서 3명 이상이 한 줄 로프를 잡고 이동할 때 중간 대원이 두 고리를 어깨와 허리에 각각 걸어 로프 이탈을 방지합니다. 셋째, 전용 구조 하네스가 없는 긴급 상황에서 헬기 인양이나 부상자 견인용 임시 하네스 대체 수단으로 활용합니다. 이때 로프 구조에서는 상체나 하체 어느 한쪽에만 체중이 쏠려서는 절대 안 되며, 반드시 상·하체에 무게가 고르게 분산되도록 결착해야 합니다. 양쪽 허벅지에 각각 한 고리씩 끼워 넣는 방식은 하네스가 없을 때 임시로 대체하는 방법이지만(두 다리를 한꺼번에 끼우면 이탈 위험이 있어 금물), 하체에만 무게가 실리면 무게중심이 상체에 남아 인양 중 거꾸로 뒤집어질 위험이 매우 크므로 반드시 카라비너나 보조 로프로 상체(가슴·어깨)를 함께 연결해 자세를 안정시켜야 합니다. 반대로 상체(겨드랑이·가슴)에만 매달아 인양하면 전신 하중이 척추에 집중되어 흉부 압박과 척추 신경 손상(하반신 마비 등)을 유발할 수 있으므로, 두 고리를 상·하체에 나누어 지지하거나 허벅지 고리와 상체 보조 지지를 병행해 하중을 균등하게 분산해야 합니다. ('두겹 고정 매듭')
 
 • 매듭 완성도 점검과 옭매듭 마무리: 매듭을 완성한 후에는 두 줄이 서로 겹치거나 꼬여 강도가 저하되지 않도록 반듯하게 정리하고, 부하가 걸려도 저절로 풀리지 않게 단단히 조여 줍니다. 특히 끝가닥은 충분한 길이를 남겨 '옭매듭(엄지매듭)'으로 마무리해야 완성된 매듭으로 인정되므로 끝매듭 처리와 사용 중 수시 점검까지 철저히 확인합니다. ('로프 관리·로프 매듭법·로프를 이용한 구조')
 
@@ -455,9 +456,13 @@ const EMBEDDED_VERBATIM_ANSWERS = {
 
 • 구령에 맞춘 수평 인양과 스트레처 전환: 결착이 완료되면 구조대원 간 동시 구령에 맞춰 상체와 하체가 수평 평형을 유지하도록 안전하게 물 밖으로 인양합니다. 물 밖 인양 후에는 스파인보드 장시간 고정에 따른 욕창과 구토물 흡인을 예방하기 위해 구급대 도착 시 신속히 스트레처(구급차 쿠션 들것)로 옮겨 인계합니다. ('271, 362, 365번') ('NCS학습모듈 수상구조·수상 기본외상 응급처치; American Red Cross 스파인보드 구조 가이드')
 
-● 화이트보드 활용: 화이트보드에 요구조자의 머리·몸통·골반·다리를 일직선으로 도식화한 뒤, 1·2·3인 구조자별 위치와 머리지지법·머리턱고정법 적용 시의 보드 삽입 차이를 화살표로 표시합니다. 이어 겨드랑이 아래(가슴 상부) 스트랩 최우선 결착 위치와 생존 징후 유무에 따른 분기(소생술 필요 시 겨드랑이만 묶고 즉시 인양)를 '도수 안정화 → 보드 삽입 → 겨드랑이 우선 결착 → 동시 구령 수평 인양'의 4단계 흐름으로 판서하여 강의합니다. ('365, 367번') ('American Red Cross 스파인보드 구조 가이드')
+● 화이트보드 활용
 
-● 교보재 없음: 실제 스파인보드 교보재가 없는 환경에서는 허공에서 고정 흉내만 내기보다 화이트보드 도식을 시각 교보재로 활용하여 구조자 인원별 역할과 손 위치, 고정 원리를 명확한 구술로 설명합니다. 특히 손짓으로 겨드랑이 아래 흉곽 상부, 골반, 허벅지 결착 부위를 직접 짚어 주며 구토 대비 복부 과압박 주의, 익수자 흡인 위험, 생존 징후 부재 시 겨드랑이만 묶고 인양하는 원칙과 팀원 간 동시 구령의 중요성을 전달합니다. ('365, 367번') ('American Red Cross 스파인보드 구조 가이드')`,
+화이트보드에 요구조자의 머리·몸통·골반·다리를 일직선으로 도식화한 뒤, 1·2·3인 구조자별 위치와 머리지지법·머리턱고정법 적용 시의 보드 삽입 차이를 화살표로 표시합니다. 이어 겨드랑이 아래(가슴 상부) 스트랩 최우선 결착 위치와 생존 징후 유무에 따른 분기(소생술 필요 시 겨드랑이만 묶고 즉시 인양)를 '도수 안정화 → 보드 삽입 → 겨드랑이 우선 결착 → 동시 구령 수평 인양'의 4단계 흐름으로 판서하여 강의합니다. ('365, 367번') ('American Red Cross 스파인보드 구조 가이드')
+
+● 교보재 없음
+
+실제 스파인보드 교보재가 없는 환경에서는 허공에서 고정 흉내만 내기보다 화이트보드 도식을 시각 교보재로 활용하여 구조자 인원별 역할과 손 위치, 고정 원리를 명확한 구술로 설명합니다. 특히 손짓으로 겨드랑이 아래 흉곽 상부, 골반, 허벅지 결착 부위를 직접 짚어 주며 구토 대비 복부 과압박 주의, 익수자 흡인 위험, 생존 징후 부재 시 겨드랑이만 묶고 인양하는 원칙과 팀원 간 동시 구령의 중요성을 전달합니다. ('365, 367번') ('American Red Cross 스파인보드 구조 가이드')`,
 
  
 
@@ -1193,6 +1198,12 @@ const EMBEDDED_VERBATIM_ANSWERS = {
 
 [참고]
 
+  경증: 32℃~35℃
+  
+  중증도: 28℃~32℃
+  
+  중증:28℃ 미만
+  
   1) 능동적 외부 재가온: 중증도 저체온증. 온수 침대, 가열 담요 등을 이용하여 열에 화상을 입지 않을 정도로 가온하며 가습된 고온의 산소 투여(외부 출처: 질병관리청 국민건강포털, 건강in, RECM Leaning).
 
   2) 능동적 중심 재가온: 중증 저체온증. 따뜻한 정맥 수열, 가온된 고온의 산소를 투여(외부 출처: 질병관리청 국민건강포털, 건강in, RECM Leaning).
@@ -1482,213 +1493,3 @@ const EMBEDDED_VERBATIM_ANSWERS = {
 • 교정 피드백: 영아에게 소아 손 압박법을 적용하거나 교대마다 처치가 길게 끊기는 오류를 교정하고, 사전 교대 구령과 일반인·훈련된 구조자 적용 범위 구분을 명확히 지도합니다.`
 
     };
-
-    // =========================================================================
-
-    // 2. 통합 문제 데이터 구성 및 기본 유틸리티 / 상태 저장
-
-    // =========================================================================
-
-    const QUESTIONS = {};
-
-    Object.keys(CATALOG).forEach((bucketKey) => {
-
-      QUESTIONS[bucketKey] = CATALOG[bucketKey].map((item) => {
-
-        const id = `${bucketKey}_${item.siteNum}`;
-
-        return {
-
-          ...item,
-
-          id,
-
-          answer: EMBEDDED_VERBATIM_ANSWERS[id] || ""
-
-        };
-
-      });
-
-    });
-
- 
-
-    const STORAGE_KEY_STUDIED = "lifeguard_study_studied_v2";
-
-    const STORAGE_KEY_PREFS = "lifeguard_study_prefs_v2";
-
- 
-
-    function escapeHtml(str) {
-
-      return String(str ?? "")
-
-        .replace(/&/g, "&amp;")
-
-        .replace(/</g, "&lt;")
-
-        .replace(/>/g, "&gt;")
-
-        .replace(/"/g, "&quot;")
-
-        .replace(/'/g, "&#39;");
-
-    }
-
- 
-
-    function getBucketKey() {
-
-      return `${state.primaryPart}_${state.subType}`;
-
-    }
-
- 
-
-    function getCurrentList() {
-
-      return QUESTIONS[getBucketKey()] || [];
-
-    }
-
- 
-
-    function getSelectedQuestion() {
-
-      const list = getCurrentList();
-
-      if (!list.length) return null;
-
-      return list.find((item) => item.siteNum === state.selectedSiteNum) || list[0];
-
-    }
-
- 
-
-    function loadPersistedState() {
-
-      try {
-
-        const savedStudied = localStorage.getItem(STORAGE_KEY_STUDIED);
-
-        if (savedStudied) {
-
-          const parsed = JSON.parse(savedStudied);
-
-          if (Array.isArray(parsed)) {
-
-            state.studiedIds = new Set(parsed);
-
-          }
-
-        }
-
-      } catch (e) {}
-
- 
-
-      try {
-
-        const savedPrefs = localStorage.getItem(STORAGE_KEY_PREFS);
-
-        if (savedPrefs) {
-
-          const prefs = JSON.parse(savedPrefs);
-
-          if (["all", "keyword-only", "hide-all"].includes(prefs.studyMode)) {
-
-            state.studyMode = prefs.studyMode;
-
-          }
-
-          if (["sm", "md", "lg"].includes(prefs.fontScale)) {
-
-            state.fontScale = prefs.fontScale;
-
-          }
-
-          if (typeof prefs.autoCloseDrawer === "boolean") {
-
-            state.autoCloseDrawer = prefs.autoCloseDrawer;
-
-          }
-
-        }
-
-      } catch (e) {}
-
-    }
-
- 
-
-    function saveStudied() {
-
-      try {
-
-        localStorage.setItem(STORAGE_KEY_STUDIED, JSON.stringify(Array.from(state.studiedIds)));
-
-      } catch (e) {}
-
-    }
-
- 
-
-    function savePrefs() {
-
-      try {
-
-        localStorage.setItem(
-
-          STORAGE_KEY_PREFS,
-
-          JSON.stringify({
-
-            studyMode: state.studyMode,
-
-            fontScale: state.fontScale,
-
-            autoCloseDrawer: state.autoCloseDrawer
-
-          })
-
-        );
-
-      } catch (e) {}
-
-    }
-
- 
-
-    function showToast(message, type = "info") {
-
-      const container = document.getElementById("toastContainer");
-
-      if (!container) return;
-
-      const toast = document.createElement("div");
-
-      const colorClass = type === "error"
-
-        ? "bg-[#E60012] text-white"
-
-        : "bg-neutral-900 text-white";
-
-      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold transition-opacity duration-300 ${colorClass}`;
-
-      toast.textContent = message;
-
-      container.appendChild(toast);
-
-      setTimeout(() => {
-
-        toast.style.opacity = "0";
-
-        setTimeout(() => toast.remove(), 300);
-
-      }, 2800);
-
-    }
-
- 
-
-    // 
