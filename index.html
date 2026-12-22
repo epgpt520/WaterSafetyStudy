@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수상구조사 지도사 특례시험 학습</title>
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Noto Sans KR -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            },
+            colors: {
+              redcross: {
+                DEFAULT: '#E60012',
+                950: '#6e0009',
+                900: '#99000c',
+                800: '#b8000e',
+                700: '#E60012',
+                600: '#E60012',
+                100: '#ffe5e7',
+                50: '#fff5f6',
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f4f4;
+      color: #262626;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background-color: #d4d4d4; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background-color: #a3a3a3; }
+
+    /* Answer typography scale */
+    .answer-scale-sm { font-size: 0.9rem; line-height: 1.75; }
+    .answer-scale-md { font-size: 1rem; line-height: 1.85; }
+    .answer-scale-lg { font-size: 1.125rem; line-height: 1.9; }
+
+    /* Highlight pulse */
+    .highlight-pulse {
+      animation: pulseHighlight 1.4s ease-out;
+    }
+    @keyframes pulseHighlight {
+      0% { background-color: #ffe5e7; box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.25); }
+      100% { background-color: #ffffff; box-shadow: 0 0 0 0 rgba(230, 0, 18, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 메인 헤더 (홈 / 공통적용사항 / 검색) -->
+  <header class="bg-white text-neutral-800 border-b border-neutral-200">
+    <div class="max-w-[920px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight text-neutral-800">
+        <button id="goHomeLogoBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer">
+          <span class="w-9 h-9 rounded-xl bg-white border border-neutral-200 shadow-sm flex items-center justify-center shrink-0 group-hover:border-[#E60012]/40 transition">
+            <svg class="w-6 h-6 text-[#E60012]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5V3z" />
+            </svg>
+          </span>
+          <span>수상구조사 지도사 특례시험 학습</span>
+        </button>
+      </h1>
+
+      <!-- 유틸리티 버튼: 홈 / 공통적용사항 / 검색 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="goHomeBtn" type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 text-neutral-700 text-xs font-bold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+          </svg>
+          <span>홈</span>
+        </button>
+        <button id="openCommonBtn" type="button"
+          class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-700 text-xs font-semibold transition cursor-pointer">
+          <span>공통적용사항</span>
+        </button>
+        <button id="openSearchBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-[#E60012] text-white text-xs font-bold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <span>검색</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- data.js 미연결 오류 알림 배너 -->
+  <div id="dataErrorBanner" class="hidden max-w-[920px] w-full mx-auto px-4 sm:px-6 pt-5">
+    <div class="rounded-2xl bg-[#fff5f6] border border-[#E60012]/40 p-4 text-sm text-neutral-800 space-y-1">
+      <p class="font-extrabold text-[#E60012]">데이터 파일(data.js)을 불러오지 못했습니다.</p>
+      <p class="text-xs sm:text-sm text-neutral-600">
+        <code>index.html</code>과 같은 폴더에 <code>data.js</code> 파일이 있는지, 파일 내부 문법 오류가 없는지 확인해 주세요.
+      </p>
+    </div>
+  </div>
+
+  <!-- 홈 화면 -->
+  <section id="homeView" class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-6">
+    <!-- 공통적용사항 메인 카드 -->
+    <div class="bg-white rounded-3xl border border-neutral-200 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-7 py-4 bg-neutral-100/90 border-b border-neutral-200 flex items-center gap-2.5">
+        <span class="w-1.5 h-5 rounded-full bg-[#E60012]"></span>
+        <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-neutral-800">공통적용사항</h2>
+      </div>
+      <div id="homeCommonList" class="p-5 sm:p-7 space-y-3 text-sm sm:text-base text-neutral-800 leading-relaxed">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+
+    <!-- 학습 파트 및 자료실 선택 섹션 -->
+    <div class="space-y-3">
+      <div class="flex items-center gap-2 px-1">
+        <span class="w-1.5 h-5 rounded-full bg-[#E60012]"></span>
+        <h2 class="text-base sm:text-lg font-extrabold text-neutral-800 tracking-tight">학습 파트 선택</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 왼쪽: 응급처치 대형 버튼 -->
+        <button id="homeSelectEmergencyBtn" type="button"
+          class="group text-left bg-white hover:bg-neutral-50 rounded-3xl border-2 border-neutral-200 hover:border-[#E60012] p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-5 cursor-pointer">
+          <span class="w-full flex items-start justify-between gap-3">
+            <span class="w-14 h-14 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#E60012] flex items-center justify-center group-hover:bg-[#E60012] group-hover:text-white group-hover:border-[#E60012] transition">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4z" />
+              </svg>
+            </span>
+            <span id="homeEmergencyTotal" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-neutral-100 text-neutral-700 border border-neutral-200">
+              PART 1 · 총 48문항
+            </span>
+          </span>
+
+          <span class="block w-full space-y-1.5">
+            <span class="block text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight transition">
+              응급처치
+            </span>
+            <span id="homeEmergencySub" class="block text-sm font-semibold text-neutral-500">
+              기출문제 27문항 · 모의문제 21문항
+            </span>
+          </span>
+
+          <span class="w-full pt-3 border-t border-neutral-100 flex items-center justify-between text-neutral-700 group-hover:text-neutral-900 font-extrabold text-sm sm:text-base">
+            <span>응급처치 학습 시작하기</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-neutral-800 text-white group-hover:bg-[#E60012] group-hover:translate-x-1 transition">→</span>
+          </span>
+        </button>
+
+        <!-- 오른쪽: 구조기술 대형 버튼 -->
+        <button id="homeSelectRescueBtn" type="button"
+          class="group text-left bg-white hover:bg-neutral-50 rounded-3xl border-2 border-neutral-200 hover:border-[#E60012] p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-5 cursor-pointer">
+          <span class="w-full flex items-start justify-between gap-3">
+            <span class="w-14 h-14 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#E60012] flex items-center justify-center group-hover:bg-[#E60012] group-hover:text-white group-hover:border-[#E60012] transition">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line>
+                <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line>
+                <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"></line>
+                <line x1="4.93" y1="19.07" x2="9.17" y2="14.83"></line>
+              </svg>
+            </span>
+            <span id="homeRescueTotal" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-neutral-100 text-neutral-700 border border-neutral-200">
+              PART 2 · 총 44문항
+            </span>
+          </span>
+
+          <span class="block w-full space-y-1.5">
+            <span class="block text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight transition">
+              구조기술
+            </span>
+            <span id="homeRescueSub" class="block text-sm font-semibold text-neutral-500">
+              기출문제 30문항 · 모의문제 14문항
+            </span>
+          </span>
+
+          <span class="w-full pt-3 border-t border-neutral-100 flex items-center justify-between text-neutral-700 group-hover:text-neutral-900 font-extrabold text-sm sm:text-base">
+            <span>구조기술 학습 시작하기</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-neutral-800 text-white group-hover:bg-[#E60012] group-hover:translate-x-1 transition">→</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 자료실 와이드 버튼 -->
+      <button id="homeSelectResourcesBtn" type="button"
+        class="w-full group text-left bg-white hover:bg-neutral-50 rounded-3xl border-2 border-neutral-200 hover:border-[#E60012] p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
+        <span class="flex items-center gap-4 min-w-0">
+          <span class="w-14 h-14 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#E60012] flex items-center justify-center shrink-0 group-hover:bg-[#E60012] group-hover:text-white group-hover:border-[#E60012] transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"></path>
+            </svg>
+          </span>
+          <span class="block min-w-0 space-y-1">
+            <span class="flex items-center gap-2 flex-wrap">
+              <span class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">자료실</span>
+              <span id="homeResourcesTotal" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-neutral-100 text-neutral-700 border border-neutral-200">
+                총 1개 자료
+              </span>
+            </span>
+            <span id="homeResourcesSub" class="block text-sm font-semibold text-neutral-500 truncate">
+              로프 매듭법 · 사진 및 설명 정리
+            </span>
+          </span>
+        </span>
+
+        <span class="flex items-center justify-between sm:justify-end gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-neutral-100 text-neutral-700 group-hover:text-neutral-900 font-extrabold text-sm sm:text-base shrink-0">
+          <span>자료실 열기</span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-neutral-800 text-white group-hover:bg-[#E60012] group-hover:translate-x-1 transition">→</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 상위 탭(응급처치 / 구조기술 / 자료실) + 하위 탭 + 일체형 목록 선택 -->
+  <div id="studyNavBar" class="hidden bg-white border-b border-neutral-200 shadow-sm">
+    <div class="max-w-[920px] mx-auto px-4 sm:px-6 pt-3 pb-3.5 space-y-2.5">
+      <!-- 1차 상위 탭 -->
+      <div class="grid grid-cols-3 gap-2" role="tablist" aria-label="카테고리 선택">
+        <button id="primary-emergency" type="button" role="tab"
+          class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+          <span>응급처치</span>
+          <span id="count-emergency" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold">0</span>
+        </button>
+        <button id="primary-rescue" type="button" role="tab"
+          class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+          <span>구조기술</span>
+          <span id="count-rescue" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold">0</span>
+        </button>
+        <button id="primary-resources" type="button" role="tab"
+          class="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+          <span>자료실</span>
+          <span id="count-resources" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- 2차 하위 탭 (자료실에서는 숨김) -->
+      <div id="subTabBar" class="flex items-center gap-1.5 pt-1.5 border-t border-neutral-100" role="tablist" aria-label="기출 모의 선택">
+        <button id="sub-past" type="button" role="tab"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+          <span>기출문제</span>
+          <span id="count-sub-past" class="px-1.5 py-0.5 rounded-md text-xs font-bold">0</span>
+        </button>
+        <button id="sub-mock" type="button" role="tab"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+          <span>모의문제</span>
+          <span id="count-sub-mock" class="px-1.5 py-0.5 rounded-md text-xs font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- 문제/자료 선택 버튼 + 리스트 일체형 박스 -->
+      <div class="rounded-xl border border-neutral-200 bg-neutral-50 overflow-hidden">
+        <button id="toggleDrawerBtn" type="button" aria-expanded="false"
+          class="w-full inline-flex items-center justify-between gap-3 px-4 py-2.5 bg-neutral-100 hover:bg-neutral-200/70 text-neutral-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="shrink-0">📋</span>
+            <span id="toggleDrawerLabel" class="truncate">문제 선택</span>
+          </span>
+          <svg id="toggleDrawerChevron" class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <div id="questionDrawer" class="hidden bg-white border-t border-neutral-200">
+          <div id="questionGrid" class="p-3 sm:p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[340px] overflow-y-auto custom-scroll">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 학습/자료 영역 -->
+  <main id="studyMain" class="hidden flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-6 py-5 space-y-4">
+
+    <!-- 메인 답안/자료 카드 -->
+    <article class="bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden">
+      <!-- 카드 상단 -->
+      <div class="p-5 sm:p-7 border-b border-neutral-100">
+        <!-- 학습 모드 & 글자 크기 컨트롤 -->
+        <div class="mb-4 pb-4 border-b border-neutral-100 flex flex-wrap items-center justify-between gap-3">
+          <div id="studyModeGroup" class="flex items-center gap-1 bg-neutral-100 p-1 rounded-xl">
+            <button data-mode="all" type="button" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">전체 보기</button>
+            <button data-mode="keyword-only" type="button" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">키워드만 보기</button>
+            <button data-mode="hide-all" type="button" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">전체 가리기</button>
+          </div>
+
+          <div class="flex items-center gap-1 bg-neutral-100 p-1 rounded-xl ml-auto">
+            <span class="text-[11px] font-semibold text-neutral-500 px-2">글자</span>
+            <button data-scale="sm" type="button" class="scale-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">작게</button>
+            <button data-scale="md" type="button" class="scale-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">보통</button>
+            <button data-scale="lg" type="button" class="scale-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">크게</button>
+          </div>
+        </div>
+
+        <!-- 브레드크럼 & 학습 완료 버튼 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="detailBreadcrumb" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 border border-neutral-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E60012]"></span>
+              <span id="detailBreadcrumbText"></span>
+            </span>
+          </div>
+
+          <button id="toggleStudiedBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toggleStudiedLabel">학습 완료</span>
+          </button>
+        </div>
+
+        <h2 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-neutral-900 leading-snug tracking-tight"></h2>
+
+        <!-- ● 표시 조건/세부항목 -->
+        <div id="bulletTopicSection" class="hidden mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1.5"></div>
+      </div>
+
+      <!-- 핵심 키워드 섹션 -->
+      <div id="keywordSection" class="hidden px-5 sm:px-7 py-4 bg-neutral-50 border-b border-neutral-200/80">
+        <div class="flex items-center gap-2 mb-2.5">
+          <span class="w-1.5 h-4 rounded-full bg-[#E60012]"></span>
+          <h3 class="text-xs sm:text-sm font-extrabold text-neutral-800 uppercase tracking-wide">핵심 키워드</h3>
+        </div>
+        <button id="keywordCoverBtn" type="button"
+          class="hidden w-full py-4 px-4 rounded-xl bg-white hover:bg-neutral-100 border-2 border-dashed border-neutral-300 hover:border-[#E60012] text-neutral-600 hover:text-neutral-900 transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-[#E60012]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          </svg>
+          <span class="text-xs sm:text-sm font-bold">키워드가 가려져 있습니다 (클릭하여 확인)</span>
+        </button>
+        <div id="keywordChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 오디오 학습 섹션 (토글 접기/펼치기 지원) -->
+      <div id="audioSection" class="hidden px-5 sm:px-7 py-4 bg-white border-b border-neutral-200/80">
+        <button id="toggleAudioSectionBtn" type="button" aria-expanded="false"
+          class="w-full flex items-center justify-between gap-2 text-left group cursor-pointer">
+          <span class="flex items-center gap-2 flex-wrap">
+            <span class="w-1.5 h-4 rounded-full bg-[#E60012]"></span>
+            <span class="text-xs sm:text-sm font-extrabold text-neutral-800 tracking-tight group-hover:text-[#E60012] transition">구술 · 모의강의 음성</span>
+            <span id="audioToggleStatusBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-600 border border-neutral-200">2개</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 group-hover:text-neutral-800 shrink-0">
+            <span id="audioToggleLabel">펼치기</span>
+            <svg id="audioSectionChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </span>
+        </button>
+
+        <div id="audioSectionBody" class="hidden mt-3 space-y-3">
+          <div id="audioSectionHint" class="text-[11px] font-medium text-neutral-400">같은 폴더의 MP3 음성 파일을 자동 연결합니다</div>
+          <div id="audioCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- 답안/자료 본문 섹션 -->
+      <div class="p-5 sm:p-7">
+        <button id="answerCoverBtn" type="button"
+          class="hidden w-full py-14 px-6 rounded-2xl bg-neutral-50 hover:bg-neutral-100 border-2 border-dashed border-neutral-300 hover:border-[#E60012] text-neutral-600 hover:text-neutral-900 transition flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+          <svg class="w-8 h-8 text-[#E60012] opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          </svg>
+          <span class="text-sm sm:text-base font-bold">답안이 가려져 있습니다</span>
+          <span class="text-xs text-neutral-500">클릭하면 원문 답안이 펼쳐집니다</span>
+        </button>
+
+        <div id="answerBody" class="space-y-3 text-slate-800 answer-scale-md"></div>
+      </div>
+
+      <!-- 하단 이전 / 다음 내비게이션 -->
+      <div class="px-5 sm:px-7 py-4 bg-neutral-50 border-t border-neutral-200/80 flex items-center justify-between gap-3">
+        <button id="prevBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-700 text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <span id="prevBtnLabel">← 이전 문제</span>
+        </button>
+
+        <span id="bottomIndexText" class="text-xs font-semibold text-neutral-500">1 / 1</span>
+
+        <button id="nextBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-[#E60012] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <span id="nextBtnLabel">다음 문제 →</span>
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <!-- 단순 통합 검색 모달 (검색어 입력 시에만 결과 표시) -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-neutral-900/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-4 pt-12 sm:pt-20">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-neutral-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-neutral-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-[#E60012]"></span>
+          <h3 class="text-sm sm:text-base font-bold">통합 검색</h3>
+        </div>
+        <button id="closeSearchModal" type="button" aria-label="검색 창 닫기" class="text-neutral-400 hover:text-white p-1 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 bg-white">
+        <div class="relative">
+          <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input id="searchInput" type="text" placeholder="검색어를 입력하세요 (번호, 제목, 키워드, 내용, 매듭 이름)..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 focus:bg-white text-sm focus:border-[#E60012] focus:ring-2 focus:ring-[#E60012]/15 outline-none transition" />
+          <button id="clearSearchBtn" type="button" aria-label="검색어 지우기"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 p-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 검색어가 있을 때만 표시되는 결과 영역 -->
+      <div id="searchResultArea" class="hidden border-t border-neutral-200 bg-neutral-50/70">
+        <div id="searchResultCount" class="px-4 py-2 text-xs font-semibold text-neutral-500 border-b border-neutral-200/70"></div>
+        <div id="searchResultList" class="p-3 space-y-2 max-h-[52vh] overflow-y-auto custom-scroll"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 매듭 사진 확대 보기 모달 -->
+  <div id="photoLightboxModal" class="hidden fixed inset-0 z-50 bg-neutral-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-neutral-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-neutral-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-1.5 h-4 rounded-full bg-[#E60012] shrink-0"></span>
+          <h3 id="lightboxTitle" class="text-sm sm:text-base font-bold truncate"></h3>
+        </div>
+        <button id="closePhotoLightbox" type="button" aria-label="사진 닫기" class="text-neutral-400 hover:text-white p-1 shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 bg-neutral-100 flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[52vh] object-contain rounded-xl bg-white border border-neutral-200 shadow-sm" />
+      </div>
+      <div class="p-4 sm:p-5 space-y-2.5 max-h-[30vh] overflow-y-auto custom-scroll">
+        <p id="lightboxDesc" class="text-sm text-neutral-800 leading-relaxed"></p>
+        <p id="lightboxTip" class="hidden text-xs text-neutral-600 bg-neutral-50 border border-neutral-200 rounded-xl p-3 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공통적용사항 모달 -->
+  <div id="commonModal" class="hidden fixed inset-0 z-50 bg-neutral-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-neutral-200 overflow-hidden">
+      <div class="px-5 py-4 bg-neutral-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-[#E60012]"></span>
+          <h3 class="text-base font-bold">공통적용사항 (원문)</h3>
+        </div>
+        <button id="closeCommonModal" type="button" aria-label="모달 닫기" class="text-neutral-400 hover:text-white p-1 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="commonModalBody" class="p-5 sm:p-6 space-y-3 text-sm sm:text-base text-neutral-800 leading-relaxed max-h-[70vh] overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-neutral-50 border-t border-neutral-100 flex justify-end">
+        <button id="closeCommonModalFooter" type="button"
+          class="px-4 py-2 rounded-xl bg-neutral-900 hover:bg-[#E60012] text-white text-sm font-bold transition cursor-pointer">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 외부 분리 데이터 파일 로드 (data.js + resources.js) -->
+  <script src="./data.js"></script>
+  <script src="./resources.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. 전역 상태 및 외부 데이터 연동
+    // =========================================================================
+    const HAS_DATA =
+      typeof DEFAULT_COMMON_GUIDELINES !== "undefined" &&
+      typeof CATALOG !== "undefined" &&
+      typeof EMBEDDED_VERBATIM_ANSWERS !== "undefined";
+
+    const DEFAULT_RESOURCES = [
+      {
+        siteNum: 1,
+        type: "text",
+        title: "매듭법 자료 준비 중",
+        keywords: [],
+        content: "index.html과 같은 폴더에 resources.js 파일을 업로드하면 매듭법 사진 및 상세 자료가 자동으로 표시됩니다."
+      }
+    ];
+
+    const SAFE_GUIDELINES = HAS_DATA ? DEFAULT_COMMON_GUIDELINES : [];
+    const SAFE_CATALOG = HAS_DATA
+      ? CATALOG
+      : { rescue_past: [], rescue_mock: [], emergency_past: [], emergency_mock: [] };
+    const SAFE_AUDIO_DATA =
+      typeof QUESTION_AUDIO_DATA !== "undefined" ? QUESTION_AUDIO_DATA : {};
+    const SAFE_ANSWERS = HAS_DATA ? EMBEDDED_VERBATIM_ANSWERS : {};
+    const SAFE_RESOURCES =
+      (Array.isArray(window.RESOURCE_ITEMS) && window.RESOURCE_ITEMS.length)
+        ? window.RESOURCE_ITEMS
+        : (typeof RESOURCES !== "undefined" && Array.isArray(RESOURCES) && RESOURCES.length
+            ? RESOURCES
+            : DEFAULT_RESOURCES);
+
+    const state = {
+      view: "home",             // "home" | "study"
+      primaryPart: "emergency", // "emergency" | "rescue" | "resources"
+      subType: "past",          // "past" | "mock"
+      selectedSiteNum: 1,
+      searchQuery: "",
+      studyMode: "all",         // "all" | "keyword-only" | "hide-all"
+      fontScale: "md",          // "sm" | "md" | "lg"
+      drawerOpen: false,
+      audioSectionOpen: false,
+      knotFilter: "all",        // "all" | "rope_basics" | "overview" | "part1" | "part2" | "part3"
+      revealedKeywords: false,
+      revealedAnswer: false,
+      studiedIds: new Set()
+    };
+
+    const audioState = {
+      activeKey: null,
+      activeMode: null, // "audio" | "tts" | null
+      playing: false,
+      paused: false,
+      paragraphIdx: 0,
+      rate: 1.0,
+      openScripts: {},
+      sessionToken: 0,
+      cachedVoice: null,
+      controllers: {}
+    };
+
+    const QUESTIONS = {};
+    const ALL_SEARCH_ENTRIES = [];
+    const BUCKET_META = {
+      emergency_past: { part: "emergency", sub: "past", partLabel: "응급처치", subLabel: "기출" },
+      emergency_mock: { part: "emergency", sub: "mock", partLabel: "응급처치", subLabel: "모의" },
+      rescue_past: { part: "rescue", sub: "past", partLabel: "구조기술", subLabel: "기출" },
+      rescue_mock: { part: "rescue", sub: "mock", partLabel: "구조기술", subLabel: "모의" }
+    };
+
+    ["emergency_past", "emergency_mock", "rescue_past", "rescue_mock"].forEach((bucketKey) => {
+      const meta = BUCKET_META[bucketKey];
+      const rawItems = SAFE_CATALOG[bucketKey] || [];
+      QUESTIONS[bucketKey] = rawItems.map((item) => {
+        const id = `${bucketKey}_${item.siteNum}`;
+        const obj = {
+          ...item,
+          id,
+          part: meta.part,
+          sub: meta.sub,
+          partLabel: meta.partLabel,
+          subLabel: meta.subLabel,
+          answer: SAFE_ANSWERS[id] || ""
+        };
+        ALL_SEARCH_ENTRIES.push({
+          part: obj.part,
+          sub: obj.sub,
+          siteNum: obj.siteNum,
+          badge: `${obj.partLabel} · ${obj.subLabel}`,
+          numText: `${obj.siteNum}번`,
+          title: obj.title,
+          targetElId: null,
+          searchBlob: [String(obj.siteNum), obj.title, ...obj.keywords, obj.answer].join(" ").toLowerCase()
+        });
+        return obj;
+      });
+    });
+
+    QUESTIONS.resources = SAFE_RESOURCES.map((item, idx) => {
+      const siteNum = item.siteNum || idx + 1;
+      const obj = {
+        ...item,
+        siteNum,
+        type: item.type || "text",
+        title: item.title || `자료 ${siteNum}`,
+        keywords: Array.isArray(item.keywords) ? item.keywords : [],
+        id: `resources_${siteNum}`,
+        part: "resources",
+        sub: "past",
+        partLabel: "자료실",
+        subLabel: "",
+        answer: item.content || item.answer || ""
+      };
+
+      // 자료실 페이지 자체 검색 등록
+      const extraText = [];
+      if (obj.ropeBasics && Array.isArray(obj.ropeBasics.sections)) {
+        extraText.push(obj.ropeBasics.title || "");
+        obj.ropeBasics.sections.forEach((sec) => {
+          const secParts = [sec.title || ""];
+          (sec.items || []).forEach((it) => {
+            secParts.push(it.label || "", it.desc || "", it.note || "");
+            (it.subItems || []).forEach((si) => secParts.push(si.label || "", si.desc || ""));
+          });
+          extraText.push(...secParts);
+          ALL_SEARCH_ENTRIES.push({
+            part: "resources",
+            sub: "past",
+            siteNum: obj.siteNum,
+            badge: "자료실 · 로프 기초",
+            numText: `${sec.num}.`,
+            title: sec.title,
+            targetElId: sec.id,
+            searchBlob: secParts.join(" ").toLowerCase()
+          });
+        });
+      }
+      if (obj.overview) {
+        extraText.push(obj.overview.summary || "");
+        (obj.overview.terms || []).forEach((t) => extraText.push(t.term, t.desc));
+      }
+      if (Array.isArray(obj.precautions)) {
+        obj.precautions.forEach((p) => extraText.push(p.text, p.note));
+      }
+
+      ALL_SEARCH_ENTRIES.push({
+        part: "resources",
+        sub: "past",
+        siteNum: obj.siteNum,
+        badge: "자료실",
+        numText: `${obj.siteNum}번`,
+        title: obj.title,
+        targetElId: null,
+        searchBlob: [String(obj.siteNum), obj.title, ...obj.keywords, obj.answer, ...extraText].join(" ").toLowerCase()
+      });
+
+      // 매듭법 개별 항목도 검색 결과에서 바로 점프 가능하도록 등록
+      if (obj.type === "knots_guide" && Array.isArray(obj.groups)) {
+        obj.groups.forEach((group) => {
+          (group.knots || []).forEach((knot) => {
+            const fullTitle = knot.alias ? `${knot.name} (${knot.alias})` : knot.name;
+            ALL_SEARCH_ENTRIES.push({
+              part: "resources",
+              sub: "past",
+              siteNum: obj.siteNum,
+              badge: `자료실 · ${group.title}`,
+              numText: group.badge,
+              title: fullTitle,
+              targetElId: knot.id,
+              searchBlob: [group.title, knot.name, knot.alias || "", knot.desc || "", knot.tip || ""].join(" ").toLowerCase()
+            });
+          });
+        });
+      }
+
+      return obj;
+    });
+
+    // =========================================================================
+    // 2. 유틸리티 및 로컬 스토리지 관리
+    // =========================================================================
+    const STORAGE_KEY_STUDIED = "lifeguard_study_studied_v2";
+    const STORAGE_KEY_PREFS = "lifeguard_study_prefs_v2";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isResourceMode() {
+      return state.primaryPart === "resources";
+    }
+
+    function getBucketKey() {
+      if (isResourceMode()) return "resources";
+      return `${state.primaryPart}_${state.subType}`;
+    }
+
+    function getCurrentList() {
+      return QUESTIONS[getBucketKey()] || [];
+    }
+
+    function getSelectedQuestion() {
+      const list = getCurrentList();
+      if (!list.length) return null;
+      return list.find((item) => item.siteNum === state.selectedSiteNum) || list[0];
+    }
+
+    function loadPersistedState() {
+      try {
+        const savedStudied = localStorage.getItem(STORAGE_KEY_STUDIED);
+        if (savedStudied) {
+          const parsed = JSON.parse(savedStudied);
+          if (Array.isArray(parsed)) state.studiedIds = new Set(parsed);
+        }
+      } catch (e) {}
+
+      try {
+        const savedPrefs = localStorage.getItem(STORAGE_KEY_PREFS);
+        if (savedPrefs) {
+          const prefs = JSON.parse(savedPrefs);
+          if (["all", "keyword-only", "hide-all"].includes(prefs.studyMode)) state.studyMode = prefs.studyMode;
+          if (["sm", "md", "lg"].includes(prefs.fontScale)) state.fontScale = prefs.fontScale;
+        }
+      } catch (e) {}
+    }
+
+    function saveStudied() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDIED, JSON.stringify(Array.from(state.studiedIds)));
+      } catch (e) {}
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY_PREFS,
+          JSON.stringify({
+            studyMode: state.studyMode,
+            fontScale: state.fontScale
+          })
+        );
+      } catch (e) {}
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const toast = document.createElement("div");
+      const colorClass = type === "error" ? "bg-[#E60012] text-white" : "bg-neutral-900 text-white";
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold transition-opacity duration-300 ${colorClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 3. 오디오 플레이어 (MP3 최우선 탐색 + 기존 WAV 호환 + TTS 안전 폴백)
+    // =========================================================================
+    function formatKoreanDuration(seconds) {
+      if (!Number.isFinite(seconds) || seconds <= 0) return "";
+      const totalSec = Math.round(seconds);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      if (mins > 0 && secs > 0) return `${mins}분 ${secs}초`;
+      if (mins > 0) return `${mins}분`;
+      return `${secs}초`;
+    }
+
+    function formatClockTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      const totalSec = Math.floor(seconds);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function buildAudioCandidates(track) {
+      const rawList = [];
+      if (Array.isArray(track.fileCandidates) && track.fileCandidates.length) {
+        rawList.push(...track.fileCandidates);
+      }
+      if (track.fileName) {
+        rawList.push(track.fileName);
+      }
+
+      const bases = [];
+      rawList.forEach((name) => {
+        const base = String(name || "").replace(/\.(wav|mp3)$/i, "");
+        if (base && !bases.includes(base)) {
+          bases.push(base);
+        }
+      });
+
+      const candidates = [];
+      const addUnique = (name) => {
+        if (name && !candidates.includes(name)) candidates.push(name);
+      };
+
+      bases.forEach((base) => addUnique(`${base}.mp3`));
+      bases.forEach((base) => addUnique(`${base}.MP3`));
+      bases.forEach((base) => addUnique(`${base}.wav`));
+      bases.forEach((base) => addUnique(`${base}.WAV`));
+
+      return candidates;
+    }
+
+    function startAudioFilePlayback(track, ctrl, resumeCurrent = false) {
+      if (!resumeCurrent) {
+        stopAudioPlayback(true);
+      } else {
+        audioState.sessionToken += 1;
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+
+      ctrl.audio.playbackRate = audioState.rate;
+      audioState.activeKey = track.key;
+      audioState.activeMode = "audio";
+      audioState.playing = true;
+      audioState.paused = false;
+
+      ctrl.audio.play().catch(() => {
+        audioState.playing = false;
+        audioState.paused = false;
+        audioState.activeKey = null;
+        audioState.activeMode = null;
+        showToast("오디오 재생에 실패했습니다. 브라우저 음소거 설정을 확인해 주세요.", "error");
+        renderAudioSection(getSelectedQuestion());
+      });
+      renderAudioSection(getSelectedQuestion());
+    }
+
+    function ensureAudioController(track) {
+      if (audioState.controllers[track.key]) {
+        return audioState.controllers[track.key];
+      }
+
+      const candidates = buildAudioCandidates(track);
+      const audio = new Audio();
+      audio.preload = "metadata";
+
+      const ctrl = {
+        audio,
+        status: candidates.length ? "loading" : "missing",
+        duration: 0,
+        candidates,
+        candidateIdx: 0,
+        loadedFileName: candidates[0] || track.fileName || "",
+        pendingPlay: false
+      };
+      audioState.controllers[track.key] = ctrl;
+
+      if (!candidates.length) return ctrl;
+
+      audio.addEventListener("loadedmetadata", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          ctrl.duration = audio.duration;
+          ctrl.status = "ready";
+          ctrl.loadedFileName = ctrl.candidates[ctrl.candidateIdx] || track.fileName || "";
+          if (ctrl.pendingPlay) {
+            ctrl.pendingPlay = false;
+            startAudioFilePlayback(track, ctrl, false);
+          } else {
+            renderAudioSection(getSelectedQuestion());
+          }
+        }
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        if (ctrl.status !== "ready") return;
+        updateAudioProgressUI(track.key, audio.currentTime, ctrl.duration);
+      });
+
+      audio.addEventListener("ended", () => {
+        if (audioState.activeKey === track.key && audioState.activeMode === "audio") {
+          audioState.playing = false;
+          audioState.paused = false;
+          audioState.activeKey = null;
+          audioState.activeMode = null;
+          audio.currentTime = 0;
+          renderAudioSection(getSelectedQuestion());
+        }
+      });
+
+      audio.addEventListener("error", () => {
+        ctrl.candidateIdx += 1;
+        if (ctrl.candidateIdx < ctrl.candidates.length) {
+          audio.src = encodeURI(`./${ctrl.candidates[ctrl.candidateIdx]}`);
+          audio.load();
+          return;
+        }
+        ctrl.status = "missing";
+        const shouldFallbackPlay = ctrl.pendingPlay;
+        ctrl.pendingPlay = false;
+
+        if (audioState.activeKey === track.key && audioState.activeMode === "audio") {
+          audioState.playing = false;
+          audioState.paused = false;
+          audioState.activeKey = null;
+          audioState.activeMode = null;
+        }
+
+        if (shouldFallbackPlay) {
+          speakParagraphsFrom(track, 0);
+        } else {
+          renderAudioSection(getSelectedQuestion());
+        }
+      });
+
+      audio.src = encodeURI(`./${ctrl.candidates[0]}`);
+      audio.load();
+      return ctrl;
+    }
+
+    function updateAudioProgressUI(trackKey, currentTime, duration) {
+      const seekEl = document.getElementById(`audio-seek-${trackKey}`);
+      const timeEl = document.getElementById(`audio-time-${trackKey}`);
+      const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+      if (seekEl) {
+        seekEl.value = String(pct);
+        seekEl.style.background = `linear-gradient(to right, #E60012 ${pct}%, #e5e5e5 ${pct}%)`;
+      }
+      if (timeEl) {
+        timeEl.textContent = `${formatClockTime(currentTime)} / ${formatClockTime(duration)}`;
+      }
+    }
+
+    function getKoreanVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return audioState.cachedVoice;
+      const koVoices = voices.filter((v) => (v.lang || "").toLowerCase().startsWith("ko"));
+      const preferred =
+        koVoices.find((v) => /google|natural|online|yuna|sora|heami/i.test(v.name || "")) ||
+        koVoices[0] ||
+        null;
+      audioState.cachedVoice = preferred;
+      return preferred;
+    }
+
+    function splitScriptParagraphs(script) {
+      return String(script || "")
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+    }
+
+    function stopAudioPlayback(resetTrack = true) {
+      audioState.sessionToken += 1;
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+
+      Object.values(audioState.controllers).forEach((ctrl) => {
+        ctrl.pendingPlay = false;
+        try {
+          ctrl.audio.pause();
+          if (resetTrack) ctrl.audio.currentTime = 0;
+        } catch (e) {}
+      });
+
+      audioState.playing = false;
+      audioState.paused = false;
+      if (resetTrack) {
+        audioState.activeKey = null;
+        audioState.activeMode = null;
+        audioState.paragraphIdx = 0;
+      }
+    }
+
+    function speakParagraphsFrom(track, startIdx) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저에서는 내장 음성 재생(TTS)을 지원하지 않습니다.", "error");
+        return;
+      }
+
+      const paragraphs = splitScriptParagraphs(track.script);
+      if (!paragraphs.length) return;
+
+      const safeIdx = Math.max(0, Math.min(startIdx, paragraphs.length - 1));
+      stopAudioPlayback(false);
+      audioState.sessionToken += 1;
+      const myToken = audioState.sessionToken;
+
+      audioState.activeKey = track.key;
+      audioState.activeMode = "tts";
+      audioState.playing = true;
+      audioState.paused = false;
+      audioState.paragraphIdx = safeIdx;
+      renderAudioSection(getSelectedQuestion());
+
+      const voice = getKoreanVoice();
+
+      const speakNext = (idx) => {
+        if (myToken !== audioState.sessionToken) return;
+        if (idx >= paragraphs.length) {
+          audioState.playing = false;
+          audioState.paused = false;
+          audioState.activeKey = null;
+          audioState.activeMode = null;
+          audioState.paragraphIdx = 0;
+          renderAudioSection(getSelectedQuestion());
+          return;
+        }
+
+        audioState.paragraphIdx = idx;
+        renderAudioSection(getSelectedQuestion());
+
+        const utter = new SpeechSynthesisUtterance(paragraphs[idx]);
+        utter.lang = "ko-KR";
+        utter.rate = audioState.rate;
+        utter.pitch = 1.0;
+        if (voice) utter.voice = voice;
+
+        utter.onend = () => {
+          if (myToken !== audioState.sessionToken) return;
+          speakNext(idx + 1);
+        };
+
+        utter.onerror = (ev) => {
+          if (myToken !== audioState.sessionToken) return;
+          if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+          audioState.playing = false;
+          audioState.paused = false;
+          renderAudioSection(getSelectedQuestion());
+        };
+
+        window.speechSynthesis.speak(utter);
+      };
+
+      speakNext(safeIdx);
+    }
+
+    function toggleTrackPlayback(track) {
+      const ctrl = ensureAudioController(track);
+
+      if (audioState.activeKey === track.key && audioState.playing) {
+        if (audioState.activeMode === "audio") {
+          ctrl.audio.pause();
+        } else if (audioState.activeMode === "tts") {
+          audioState.sessionToken += 1;
+          try {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+        audioState.playing = false;
+        audioState.paused = true;
+        renderAudioSection(getSelectedQuestion());
+        return;
+      }
+
+      if (audioState.activeKey === track.key && audioState.paused) {
+        if (audioState.activeMode === "audio" && ctrl.status === "ready") {
+          startAudioFilePlayback(track, ctrl, true);
+          return;
+        }
+        if (audioState.activeMode === "tts") {
+          speakParagraphsFrom(track, audioState.paragraphIdx);
+          return;
+        }
+      }
+
+      if (ctrl.status === "ready") {
+        startAudioFilePlayback(track, ctrl, false);
+      } else if (ctrl.status === "loading") {
+        stopAudioPlayback(true);
+        ctrl.pendingPlay = true;
+        showToast("음성 파일을 확인 중입니다. 준비되면 자동 재생됩니다.");
+        renderAudioSection(getSelectedQuestion());
+      } else {
+        speakParagraphsFrom(track, 0);
+      }
+    }
+
+    function renderAudioSection(question) {
+      const section = document.getElementById("audioSection");
+      const body = document.getElementById("audioSectionBody");
+      const container = document.getElementById("audioCardsContainer");
+      const hintEl = document.getElementById("audioSectionHint");
+      const toggleBtn = document.getElementById("toggleAudioSectionBtn");
+      const toggleLabel = document.getElementById("audioToggleLabel");
+      const chevron = document.getElementById("audioSectionChevron");
+      const statusBadge = document.getElementById("audioToggleStatusBadge");
+      if (!section || !container || !body) return;
+
+      const tracks = question ? SAFE_AUDIO_DATA[question.id] : null;
+      if (!tracks || !tracks.length) {
+        section.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+
+      section.classList.remove("hidden");
+
+      const isOpen = state.audioSectionOpen;
+      body.classList.toggle("hidden", !isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleLabel.textContent = isOpen ? "접기" : "펼치기";
+      chevron.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+
+      const anyTrackPlaying = tracks.some((t) => audioState.activeKey === t.key && audioState.playing);
+      const anyTrackPaused = tracks.some((t) => audioState.activeKey === t.key && audioState.paused);
+      if (anyTrackPlaying) {
+        statusBadge.textContent = "재생 중";
+        statusBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E60012] text-white";
+      } else if (anyTrackPaused) {
+        statusBadge.textContent = "일시정지";
+        statusBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-800 text-white";
+      } else {
+        statusBadge.textContent = `${tracks.length}개`;
+        statusBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-600 border border-neutral-200";
+      }
+
+      let anyReady = false;
+      let allMissing = true;
+      tracks.forEach((t) => {
+        const c = ensureAudioController(t);
+        if (c.status === "ready") anyReady = true;
+        if (c.status !== "missing") allMissing = false;
+      });
+
+      if (!isOpen) return;
+
+      container.innerHTML = "";
+      const speeds = [0.85, 1.0, 1.15, 1.3];
+
+      if (hintEl) {
+        if (anyReady) {
+          hintEl.textContent = "실제 MP3 음성 파일 연결됨";
+        } else if (allMissing) {
+          hintEl.textContent = "index.html과 같은 폴더에 MP3 파일을 두면 실제 음성이 재생됩니다 (현재 내장음성 대체)";
+        } else {
+          hintEl.textContent = "MP3 음성 파일 확인 중...";
+        }
+      }
+
+      for (const track of tracks) {
+        const ctrl = ensureAudioController(track);
+        const isAudioReady = ctrl.status === "ready";
+        const paragraphs = splitScriptParagraphs(track.script);
+        const isActive = audioState.activeKey === track.key;
+        const isPlaying = isActive && audioState.playing;
+        const isPaused = isActive && audioState.paused;
+        const scriptOpen = Boolean(audioState.openScripts[track.key]);
+
+        const realDurationText = isAudioReady ? formatKoreanDuration(ctrl.duration) : "";
+        const currentStep = isActive ? Math.min(audioState.paragraphIdx + 1, paragraphs.length) : 0;
+        const ttsProgressPct = isActive && paragraphs.length ? Math.round((currentStep / paragraphs.length) * 100) : 0;
+        const audioCurrentTime = isAudioReady ? (ctrl.audio.currentTime || 0) : 0;
+        const audioProgressPct = isAudioReady && ctrl.duration > 0 ? Math.min(100, (audioCurrentTime / ctrl.duration) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-4 transition flex flex-col gap-3 ${
+          isActive
+            ? "bg-neutral-50 border-[#E60012]/50 shadow-sm"
+            : "bg-neutral-50/70 border-neutral-200"
+        }`;
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-start justify-between gap-2";
+        const durationParenHtml = realDurationText
+          ? `<span id="audio-duration-paren-${track.key}" class="text-[11px] font-bold text-neutral-600">(${escapeHtml(realDurationText)})</span>`
+          : (ctrl.status === "loading"
+              ? `<span id="audio-duration-paren-${track.key}" class="text-[11px] font-medium text-neutral-400">(길이 확인 중)</span>`
+              : "");
+
+        const displayMp3Name = String(track.fileName || "").replace(/\.wav$/i, ".mp3");
+        const subText = isAudioReady
+          ? `${ctrl.loadedFileName} · 실제 녹음 재생`
+          : `${displayMp3Name} 미배치 · 내장음성 대체 재생`;
+
+        const statusBadgeText = isPlaying
+          ? "재생 중"
+          : isPaused
+            ? "일시정지"
+            : ctrl.pendingPlay
+              ? "준비 중"
+              : "대기";
+
+        topRow.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-sm font-extrabold text-neutral-900">${escapeHtml(track.title)}</span>
+              ${durationParenHtml}
+            </div>
+            <p class="text-[11px] text-neutral-500 mt-0.5 truncate">${escapeHtml(subText)}</p>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+            isPlaying
+              ? "bg-[#E60012] text-white"
+              : isPaused
+                ? "bg-neutral-800 text-white"
+                : "bg-white border border-neutral-200 text-neutral-600"
+          }">${statusBadgeText}</span>
+        `;
+        card.appendChild(topRow);
+
+        const controlsRow = document.createElement("div");
+        controlsRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+        const leftBtns = document.createElement("div");
+        leftBtns.className = "flex items-center gap-1.5";
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+          isPlaying
+            ? "bg-[#E60012] text-white hover:bg-[#c80010]"
+            : "bg-neutral-900 text-white hover:bg-[#E60012]"
+        }`;
+        playBtn.innerHTML = isPlaying
+          ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>일시정지</span>`
+          : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${isPaused ? "이어 듣기" : "재생"}</span>`;
+        playBtn.addEventListener("click", () => toggleTrackPlayback(track));
+        leftBtns.appendChild(playBtn);
+
+        const stopBtn = document.createElement("button");
+        stopBtn.type = "button";
+        stopBtn.disabled = !isActive && !ctrl.pendingPlay && audioCurrentTime <= 0;
+        stopBtn.className = "inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-700 text-xs font-bold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed";
+        stopBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span>정지</span>`;
+        stopBtn.addEventListener("click", () => {
+          stopAudioPlayback(true);
+          renderAudioSection(getSelectedQuestion());
+        });
+        leftBtns.appendChild(stopBtn);
+
+        controlsRow.appendChild(leftBtns);
+
+        const speedWrap = document.createElement("div");
+        speedWrap.className = "flex items-center gap-1 bg-white border border-neutral-200 p-0.5 rounded-xl";
+        speeds.forEach((sp) => {
+          const spBtn = document.createElement("button");
+          spBtn.type = "button";
+          const activeSpeed = Math.abs(audioState.rate - sp) < 0.01;
+          spBtn.className = `px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+            activeSpeed ? "bg-neutral-900 text-white" : "text-neutral-500 hover:text-neutral-900"
+          }`;
+          spBtn.textContent = `${sp}x`;
+          spBtn.addEventListener("click", () => {
+            audioState.rate = sp;
+            if (isAudioReady) {
+              ctrl.audio.playbackRate = sp;
+              renderAudioSection(getSelectedQuestion());
+            } else if (isPlaying && audioState.activeMode === "tts") {
+              speakParagraphsFrom(track, audioState.paragraphIdx);
+            } else {
+              renderAudioSection(getSelectedQuestion());
+            }
+          });
+          speedWrap.appendChild(spBtn);
+        });
+        controlsRow.appendChild(speedWrap);
+        card.appendChild(controlsRow);
+
+        const progWrap = document.createElement("div");
+        progWrap.className = "space-y-1";
+        if (isAudioReady) {
+          const seekInput = document.createElement("input");
+          seekInput.id = `audio-seek-${track.key}`;
+          seekInput.type = "range";
+          seekInput.min = "0";
+          seekInput.max = "100";
+          seekInput.step = "0.1";
+          seekInput.value = String(audioProgressPct);
+          seekInput.className = "w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#E60012]";
+          seekInput.style.background = `linear-gradient(to right, #E60012 ${audioProgressPct}%, #e5e5e5 ${audioProgressPct}%)`;
+          seekInput.addEventListener("input", (e) => {
+            const pct = parseFloat(e.target.value) || 0;
+            const targetSec = (pct / 100) * ctrl.duration;
+            ctrl.audio.currentTime = targetSec;
+            updateAudioProgressUI(track.key, targetSec, ctrl.duration);
+          });
+          progWrap.appendChild(seekInput);
+
+          const metaRow = document.createElement("div");
+          metaRow.className = "flex items-center justify-between text-[11px] text-neutral-500 font-medium";
+          metaRow.innerHTML = `
+            <span id="audio-time-${track.key}">${formatClockTime(audioCurrentTime)} / ${formatClockTime(ctrl.duration)}</span>
+            <span>${audioState.rate}배속</span>
+          `;
+          progWrap.appendChild(metaRow);
+        } else {
+          progWrap.innerHTML = `
+            <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
+              <div class="h-full bg-[#E60012] rounded-full transition-all duration-300" style="width: ${ttsProgressPct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-neutral-500 font-medium">
+              <span>${isActive ? `단락 ${currentStep} / ${paragraphs.length}` : "재생을 누르면 1단락부터 시작합니다"}</span>
+              <span>${audioState.rate}배속</span>
+            </div>
+          `;
+        }
+        card.appendChild(progWrap);
+
+        const scriptFooter = document.createElement("div");
+        scriptFooter.className = "pt-2 border-t border-neutral-200/70 flex items-center justify-between";
+        const toggleScriptBtn = document.createElement("button");
+        toggleScriptBtn.type = "button";
+        toggleScriptBtn.className = "inline-flex items-center gap-1 text-xs font-bold text-neutral-700 hover:text-[#E60012] transition cursor-pointer";
+        toggleScriptBtn.innerHTML = `<span>${scriptOpen ? "스크립트 접기 ▲" : "스크립트 보기 ▼"}</span>`;
+        toggleScriptBtn.addEventListener("click", () => {
+          audioState.openScripts[track.key] = !scriptOpen;
+          renderAudioSection(getSelectedQuestion());
+        });
+        scriptFooter.appendChild(toggleScriptBtn);
+        card.appendChild(scriptFooter);
+
+        if (scriptOpen) {
+          const scriptBox = document.createElement("div");
+          scriptBox.className = "space-y-2 max-h-64 overflow-y-auto custom-scroll pr-1";
+          paragraphs.forEach((pText, idx) => {
+            if (isAudioReady) {
+              const pDiv = document.createElement("div");
+              pDiv.className = "w-full text-left p-2.5 rounded-xl border bg-white border-neutral-200 text-xs text-neutral-700 leading-relaxed";
+              pDiv.innerHTML = `<span class="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-500 font-bold text-[10px]">${idx + 1}</span>${escapeHtml(pText)}`;
+              scriptBox.appendChild(pDiv);
+            } else {
+              const pBtn = document.createElement("button");
+              pBtn.type = "button";
+              const isCurrentPara = isActive && audioState.paragraphIdx === idx;
+              pBtn.className = `w-full text-left p-2.5 rounded-xl border text-xs leading-relaxed transition cursor-pointer ${
+                isCurrentPara
+                  ? "bg-[#fff5f6] border-[#E60012]/40 text-neutral-900 font-semibold"
+                  : "bg-white border-neutral-200 text-neutral-700 hover:border-neutral-400"
+              }`;
+              pBtn.innerHTML = `<span class="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-500 font-bold text-[10px]">${idx + 1}</span>${escapeHtml(pText)}`;
+              pBtn.addEventListener("click", () => speakParagraphsFrom(track, idx));
+              scriptBox.appendChild(pBtn);
+            }
+          });
+          card.appendChild(scriptBox);
+        }
+
+        container.appendChild(card);
+      }
+    }
+
+    // =========================================================================
+    // 4. 답안/자료 본문 서식 렌더링 (텍스트 원문 + 매듭법 전용 사진/카드 페이지)
+    // =========================================================================
+    function openPhotoLightbox(knot) {
+      const modal = document.getElementById("photoLightboxModal");
+      const titleEl = document.getElementById("lightboxTitle");
+      const imgEl = document.getElementById("lightboxImg");
+      const descEl = document.getElementById("lightboxDesc");
+      const tipEl = document.getElementById("lightboxTip");
+      if (!modal || !knot) return;
+
+      const fullTitle = knot.alias ? `${knot.name} (${knot.alias})` : knot.name;
+      titleEl.textContent = fullTitle;
+      imgEl.src = knot.photo || "";
+      imgEl.alt = fullTitle;
+      descEl.textContent = knot.desc || "";
+
+      if (knot.tip) {
+        tipEl.textContent = `추가 포인트: ${knot.tip}`;
+        tipEl.classList.remove("hidden");
+      } else {
+        tipEl.textContent = "";
+        tipEl.classList.add("hidden");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function closePhotoLightbox() {
+      const modal = document.getElementById("photoLightboxModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function renderKnotsGuide(body, item) {
+      body.className = `space-y-6 text-slate-800 answer-scale-${state.fontScale}`;
+      body.innerHTML = "";
+
+      const groups = Array.isArray(item.groups) ? item.groups : [];
+      const hasRopeBasics = Boolean(item.ropeBasics && Array.isArray(item.ropeBasics.sections) && item.ropeBasics.sections.length);
+      const filterTabs = [
+        { id: "all", label: "전체 보기" },
+        ...(hasRopeBasics ? [{ id: "rope_basics", label: "로프의 이해 · 종류 · 관리" }] : []),
+        { id: "overview", label: "개요 · 유의사항" },
+        ...groups.map((g) => ({ id: g.id, label: `${g.title} (${(g.knots || []).length})` }))
+      ];
+
+      // 1) 상단 빠른 분류 필터 바 (소제목 탭)
+      const tabWrap = document.createElement("div");
+      tabWrap.className = "flex flex-wrap items-center gap-1.5 pb-4 border-b border-neutral-200/80";
+      filterTabs.forEach((tab) => {
+        const active = state.knotFilter === tab.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = active
+          ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-neutral-900 text-white shadow-sm transition cursor-pointer"
+          : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neutral-100 text-neutral-600 hover:bg-neutral-200/80 transition cursor-pointer";
+        btn.textContent = tab.label;
+        btn.addEventListener("click", () => {
+          state.knotFilter = tab.id;
+          renderKnotsGuide(body, item);
+        });
+        tabWrap.appendChild(btn);
+      });
+      body.appendChild(tabWrap);
+
+      const showRopeBasics = state.knotFilter === "all" || state.knotFilter === "rope_basics";
+      const showOverview = state.knotFilter === "all" || state.knotFilter === "overview";
+
+      // 1-1) 로프의 이해 · 종류 · 관리 섹션 (가장 앞쪽에 배치)
+      if (showRopeBasics && hasRopeBasics) {
+        const rbSec = document.createElement("section");
+        rbSec.className = "space-y-4";
+
+        const rbHeader = document.createElement("div");
+        rbHeader.className = "rounded-2xl bg-neutral-900 text-white px-4 sm:px-5 py-3.5 flex items-center gap-2 flex-wrap";
+        rbHeader.innerHTML = `
+          <span class="w-1.5 h-5 rounded-full bg-[#E60012]"></span>
+          <h3 class="text-base sm:text-lg font-extrabold tracking-tight">${escapeHtml(item.ropeBasics.title || "로프의 이해 · 종류 · 관리")}</h3>
+        `;
+        rbSec.appendChild(rbHeader);
+
+        item.ropeBasics.sections.forEach((sec) => {
+          const card = document.createElement("div");
+          card.id = sec.id;
+          card.className = "rounded-2xl bg-neutral-50 border border-neutral-200 p-4 sm:p-5 space-y-3";
+
+          const subHead = document.createElement("div");
+          subHead.className = "flex items-center gap-2 pb-2 border-b border-neutral-200/80";
+          subHead.innerHTML = `
+            <span class="w-6 h-6 rounded-lg bg-[#E60012] text-white text-xs font-extrabold flex items-center justify-center shrink-0">${escapeHtml(sec.num)}</span>
+            <h4 class="text-base sm:text-lg font-extrabold text-neutral-900 tracking-tight">${escapeHtml(sec.title)}</h4>
+          `;
+          card.appendChild(subHead);
+
+          const itemList = document.createElement("div");
+          itemList.className = "space-y-2.5";
+
+          (sec.items || []).forEach((entry) => {
+            const row = document.createElement("div");
+            row.className = "p-3.5 rounded-xl bg-white border border-neutral-200/80 space-y-1.5";
+
+            const mainLine = document.createElement("div");
+            mainLine.className = "leading-relaxed text-neutral-800";
+            if (entry.desc) {
+              mainLine.innerHTML = `<span class="text-[#E60012] font-bold mr-1.5">•</span><strong class="font-extrabold text-neutral-900">${escapeHtml(entry.label)}:</strong> ${escapeHtml(entry.desc)}`;
+            } else {
+              mainLine.innerHTML = `<span class="text-[#E60012] font-bold mr-1.5">•</span><strong class="font-extrabold text-neutral-900">${escapeHtml(entry.label)}</strong>`;
+            }
+            row.appendChild(mainLine);
+
+            if (entry.note) {
+              const noteEl = document.createElement("div");
+              noteEl.className = "pl-4 text-[0.92em] text-neutral-600 leading-relaxed";
+              noteEl.innerHTML = `<span class="font-bold text-neutral-700">추가:</span> ${escapeHtml(entry.note)}`;
+              row.appendChild(noteEl);
+            }
+
+            if (Array.isArray(entry.subItems) && entry.subItems.length) {
+              const subList = document.createElement("div");
+              subList.className = "pl-4 pt-1 space-y-1.5";
+              entry.subItems.forEach((si) => {
+                const siEl = document.createElement("div");
+                siEl.className = "text-[0.95em] text-neutral-700 leading-relaxed";
+                siEl.innerHTML = `<span class="text-neutral-400 font-bold mr-1.5">-</span><strong class="font-bold text-neutral-900">${escapeHtml(si.label)}:</strong> ${escapeHtml(si.desc)}`;
+                subList.appendChild(siEl);
+              });
+              row.appendChild(subList);
+            }
+
+            itemList.appendChild(row);
+          });
+
+          card.appendChild(itemList);
+          rbSec.appendChild(card);
+        });
+
+        body.appendChild(rbSec);
+      }
+
+      // 2) 매듭법 개요 섹션
+      if (showOverview && item.overview) {
+        const ovSec = document.createElement("section");
+        ovSec.className = "rounded-2xl bg-neutral-50 border border-neutral-200 p-4 sm:p-6 space-y-4";
+
+        const ovHeader = document.createElement("div");
+        ovHeader.className = "flex items-center gap-2";
+        ovHeader.innerHTML = `
+          <span class="w-1.5 h-5 rounded-full bg-[#E60012]"></span>
+          <h3 class="text-base sm:text-lg font-extrabold text-neutral-900">매듭법 개요</h3>
+        `;
+        ovSec.appendChild(ovHeader);
+
+        if (item.overview.summary) {
+          const sumP = document.createElement("p");
+          sumP.className = "text-neutral-800 font-medium leading-relaxed";
+          sumP.textContent = item.overview.summary;
+          ovSec.appendChild(sumP);
+        }
+
+        // 3가지 분류 요약 카드 (클릭 시 해당 분류로 바로 이동)
+        if (Array.isArray(item.overview.categories) && item.overview.categories.length) {
+          const catGrid = document.createElement("div");
+          catGrid.className = "grid grid-cols-1 sm:grid-cols-3 gap-2.5";
+          item.overview.categories.forEach((cat) => {
+            const catBtn = document.createElement("button");
+            catBtn.type = "button";
+            catBtn.className = "text-left p-3.5 rounded-xl bg-white border border-neutral-200 hover:border-[#E60012] transition space-y-1 cursor-pointer group";
+            catBtn.innerHTML = `
+              <span class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-neutral-900 text-white text-[10px] font-extrabold">${escapeHtml(cat.badge)}</span>
+                <span class="text-[11px] font-bold text-neutral-500">${escapeHtml(cat.count)}</span>
+              </span>
+              <span class="block text-sm sm:text-base font-extrabold text-neutral-900 group-hover:text-[#E60012] transition pt-0.5">${escapeHtml(cat.name)}</span>
+              <span class="block text-xs text-neutral-600 leading-relaxed">${escapeHtml(cat.desc)}</span>
+            `;
+            catBtn.addEventListener("click", () => {
+              if (state.knotFilter === "overview") {
+                state.knotFilter = cat.id;
+                renderKnotsGuide(body, item);
+              } else {
+                const target = document.getElementById(`knot-group-${cat.id}`);
+                if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            });
+            catGrid.appendChild(catBtn);
+          });
+          ovSec.appendChild(catGrid);
+        }
+
+        // 기본 용어 및 원칙
+        if (Array.isArray(item.overview.terms) && item.overview.terms.length) {
+          const termWrap = document.createElement("div");
+          termWrap.className = "pt-3 border-t border-neutral-200/80 space-y-2";
+          termWrap.innerHTML = `<div class="text-xs font-extrabold text-neutral-500 tracking-wide">기본 용어 및 원칙</div>`;
+          item.overview.terms.forEach((t) => {
+            const row = document.createElement("div");
+            row.className = "p-3 rounded-xl bg-white border border-neutral-200/80 text-sm leading-relaxed";
+            row.innerHTML = `<strong class="font-extrabold text-neutral-900">${escapeHtml(t.term)}:</strong> <span class="text-neutral-700">${escapeHtml(t.desc)}</span>`;
+            termWrap.appendChild(row);
+          });
+          ovSec.appendChild(termWrap);
+        }
+
+        body.appendChild(ovSec);
+      }
+
+      // 3) 매듭 시 유의사항 섹션
+      if (showOverview && Array.isArray(item.precautions) && item.precautions.length) {
+        const preSec = document.createElement("section");
+        preSec.className = "rounded-2xl bg-amber-50/70 border border-amber-200/90 p-4 sm:p-6 space-y-3";
+
+        const preHeader = document.createElement("div");
+        preHeader.className = "flex items-center gap-2";
+        preHeader.innerHTML = `
+          <span class="w-1.5 h-5 rounded-full bg-[#E60012]"></span>
+          <h3 class="text-base sm:text-lg font-extrabold text-neutral-900">매듭 시 유의사항</h3>
+        `;
+        preSec.appendChild(preHeader);
+
+        const list = document.createElement("div");
+        list.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5";
+        item.precautions.forEach((p, idx) => {
+          const card = document.createElement("div");
+          card.className = "flex items-start gap-2.5 p-3 rounded-xl bg-white border border-amber-200/80";
+          card.innerHTML = `
+            <span class="w-5 h-5 rounded-full bg-neutral-900 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="min-w-0 space-y-1">
+              <div class="text-sm font-bold text-neutral-900 leading-snug">${escapeHtml(p.text)}</div>
+              ${p.note ? `<div class="text-xs text-neutral-600 leading-relaxed">${escapeHtml(p.note)}</div>` : ""}
+            </div>
+          `;
+          list.appendChild(card);
+        });
+        preSec.appendChild(list);
+        body.appendChild(preSec);
+      }
+
+      // 4) 3가지 분류별 매듭 사진 + 설명 카드
+      groups.forEach((group) => {
+        if (state.knotFilter !== "all" && state.knotFilter !== group.id) return;
+
+        const grpSec = document.createElement("section");
+        grpSec.id = `knot-group-${group.id}`;
+        grpSec.className = "space-y-3.5 pt-2";
+
+        const grpHeader = document.createElement("div");
+        grpHeader.className = "rounded-2xl bg-neutral-900 text-white px-4 sm:px-5 py-3.5 space-y-1";
+        grpHeader.innerHTML = `
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md bg-[#E60012] text-white text-xs font-extrabold">${escapeHtml(group.badge)}</span>
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight">${escapeHtml(group.title)}</h3>
+            <span class="text-xs font-semibold text-neutral-300">(${(group.knots || []).length}가지)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${escapeHtml(group.subtitle || "")}</p>
+        `;
+        grpSec.appendChild(grpHeader);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4";
+
+        (group.knots || []).forEach((knot, kIdx) => {
+          const card = document.createElement("div");
+          card.id = knot.id;
+          card.className = "rounded-2xl bg-white border border-neutral-200 shadow-sm overflow-hidden flex flex-col transition";
+
+          // 사진 영역 (클릭 시 확대 보기)
+          const imgBtn = document.createElement("button");
+          imgBtn.type = "button";
+          imgBtn.className = "relative w-full bg-neutral-100 border-b border-neutral-200 p-3 flex items-center justify-center group cursor-pointer";
+          imgBtn.setAttribute("aria-label", `${knot.name} 사진 크게 보기`);
+          imgBtn.innerHTML = `
+            <img src="${knot.photo || ""}" alt="${escapeHtml(knot.name)}" loading="lazy"
+              class="w-full h-40 sm:h-44 object-contain rounded-xl bg-white shadow-sm group-hover:scale-[1.02] transition-transform duration-200" />
+            <span class="absolute bottom-4 right-4 px-2 py-0.5 rounded-lg bg-neutral-900/75 text-white text-[10px] font-bold opacity-85 group-hover:opacity-100 transition">확대</span>
+          `;
+          imgBtn.addEventListener("click", () => openPhotoLightbox(knot));
+          card.appendChild(imgBtn);
+
+          // 설명 영역
+          const info = document.createElement("div");
+          info.className = "p-4 flex-1 flex flex-col gap-2.5";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "flex items-start justify-between gap-2";
+          const isBasic = knot.tag === "기본 매듭";
+          titleRow.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span class="text-xs font-extrabold text-[#E60012]">${kIdx + 1}.</span>
+                <h4 class="text-base sm:text-lg font-extrabold text-neutral-900 leading-snug">${escapeHtml(knot.name)}</h4>
+              </div>
+              ${knot.alias ? `<div class="text-xs font-semibold text-neutral-500 mt-0.5">${escapeHtml(knot.alias)}</div>` : ""}
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+              isBasic
+                ? "bg-neutral-100 text-neutral-500 border border-neutral-200"
+                : "bg-neutral-900 text-white"
+            }">${escapeHtml(knot.tag || "")}</span>
+          `;
+          info.appendChild(titleRow);
+
+          const descP = document.createElement("p");
+          descP.className = "text-neutral-800 leading-relaxed";
+          descP.textContent = knot.desc || "";
+          info.appendChild(descP);
+
+          if (knot.tip) {
+            const tipBox = document.createElement("div");
+            tipBox.className = "mt-auto pt-2.5 border-t border-neutral-100 text-[0.9em] text-neutral-600 leading-relaxed";
+            tipBox.innerHTML = `<strong class="font-bold text-neutral-800">추가 포인트:</strong> ${escapeHtml(knot.tip)}`;
+            info.appendChild(tipBox);
+          }
+
+          card.appendChild(info);
+          grid.appendChild(card);
+        });
+
+        grpSec.appendChild(grid);
+        body.appendChild(grpSec);
+      });
+    }
+
+    function extractBulletTopics(answerText) {
+      if (!answerText) return [];
+      const topics = [];
+      answerText.split("\n").forEach((rawLine) => {
+        const trimmed = rawLine.trim();
+        if (trimmed.startsWith("●")) {
+          const label = trimmed.replace(/^●\s*/, "").trim();
+          if (label) topics.push(label);
+        }
+      });
+      return topics;
+    }
+
+    function formatInlineText(rawText) {
+      let html = escapeHtml(rawText);
+
+      // 출처 표기만 연한 회색 처리 (본문 단어 포인트 색상 제거)
+      html = html.replace(
+        /(\(&#39;[^&#]+?&#39;(?:,\s*&#39;[^&#]+?&#39;)*\))/g,
+        '<span class="text-neutral-400 text-[0.84em] font-normal">$1</span>'
+      );
+
+      return html;
+    }
+
+    function buildAedDisposalFormHtml() {
+      return `
+        <div class="mt-3 bg-white rounded-xl border border-amber-300/90 p-3.5 sm:p-4 text-[11px] sm:text-xs text-neutral-800 overflow-x-auto shadow-sm">
+          <div class="text-[10px] text-neutral-500 mb-1">■ 응급의료에 관한 법률 시행규칙 [별지 제15호의16서식] &lt;개정 2024. 2. 16.&gt;</div>
+          <div class="text-center font-extrabold text-sm sm:text-base tracking-wide text-neutral-900 py-1.5 border-b-2 border-neutral-800 mb-2">
+            응급장비 [ ]양도 [ ]폐기 [ ]이전 신고서
+          </div>
+          <table class="w-full border-collapse border border-neutral-400 text-[11px]">
+            <tbody>
+              <tr>
+                <th class="border border-neutral-300 bg-neutral-100 px-2 py-1.5 text-left w-24">설치기관</th>
+                <td class="border border-neutral-300 px-2 py-1.5">명칭 / 전화번호 / 구분(구비의무기관 · 그 밖의 기관) / 주소</td>
+              </tr>
+              <tr>
+                <th class="border border-neutral-300 bg-neutral-100 px-2 py-1.5 text-left">응급장비</th>
+                <td class="border border-neutral-300 px-2 py-1.5">제조국 · 제조사 · 제품명 및 모델명 · 제조번호 · 제조연월일 · 설치위치 · 설치일자</td>
+              </tr>
+              <tr>
+                <th class="border border-neutral-300 bg-neutral-100 px-2 py-1.5 text-left">신고내용</th>
+                <td class="border border-neutral-300 px-2 py-1.5">
+                  <div><strong>양도</strong>: 양도 예정일 / 양수 예정기관(기관명·주소·전화번호) / 사유</div>
+                  <div><strong>폐기</strong>: 폐기 예정일 / 사유</div>
+                  <div><strong>이전</strong>: 이전 예정일 / 이전 예정 위치 / 사유</div>
+                </td>
+              </tr>
+              <tr>
+                <th class="border border-neutral-300 bg-neutral-100 px-2 py-1.5 text-left">관리책임자</th>
+                <td class="border border-neutral-300 px-2 py-1.5">성명 · 주 관리책임자(O/X) · 직위 · 전화번호</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-600">
+            <span>「응급의료에 관한 법률 시행규칙」 제38조의2제4항에 따라 위와 같이 신고합니다.</span>
+            <span class="font-bold text-neutral-900">시장 · 군수 · 구청장 귀하</span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-neutral-200 text-[10px] text-neutral-500 flex items-center justify-center gap-2 font-semibold">
+            <span class="px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300">신고서 제출</span>
+            <span>→</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300">접수</span>
+            <span>→</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300">검토</span>
+            <span>→</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300">결재 (처리기간 3일)</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLineElement(rawLine, inReferenceBox = false, bulletCounterRef = null) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) return null;
+
+      if (trimmed === "[FORM:AED_DISPOSAL_FORM]") {
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = buildAedDisposalFormHtml();
+        return wrapper;
+      }
+
+      if (trimmed.startsWith("●")) {
+        const idx = bulletCounterRef ? bulletCounterRef.count++ : 0;
+        const headingText = trimmed.replace(/^●\s*/, "").trim();
+        const div = document.createElement("div");
+        div.id = `bullet-topic-${idx}`;
+        div.className = "mt-5 mb-2 pt-3 border-t border-neutral-200/80 flex items-start gap-2 rounded-xl px-2.5 py-2 bg-neutral-50/90";
+        div.innerHTML = `
+          <span class="text-[#E60012] font-black text-base leading-snug shrink-0">●</span>
+          <span class="font-extrabold text-neutral-900 leading-snug">${formatInlineText(headingText)}</span>
+        `;
+        return div;
+      }
+
+      if (trimmed.startsWith("•")) {
+        const content = trimmed.replace(/^•\s*/, "");
+        const colonIdx = content.indexOf(":");
+        const p = document.createElement("div");
+        p.className = `pl-3.5 relative ${inReferenceBox ? "text-amber-950/90" : "text-slate-800"}`;
+
+        let bodyHtml = "";
+        if (colonIdx > 0 && colonIdx <= 48) {
+          bodyHtml = `<strong class="font-bold text-slate-900">${formatInlineText(content.slice(0, colonIdx + 1))}</strong>${formatInlineText(content.slice(colonIdx + 1))}`;
+        } else {
+          bodyHtml = formatInlineText(content);
+        }
+
+        p.innerHTML = `<span class="absolute left-0 top-0 font-bold ${inReferenceBox ? "text-amber-700" : "text-[#E60012]"}">•</span><span>${bodyHtml}</span>`;
+        return p;
+      }
+
+      if (trimmed.startsWith("- ")) {
+        const content = trimmed.slice(2);
+        const colonIdx = content.indexOf(":");
+        const p = document.createElement("div");
+        p.className = `pl-6 relative text-[0.95em] ${inReferenceBox ? "text-amber-950/90" : "text-slate-700"}`;
+
+        let bodyHtml = "";
+        if (colonIdx > 0 && colonIdx <= 48) {
+          bodyHtml = `<strong class="font-bold text-slate-900">${formatInlineText(content.slice(0, colonIdx + 1))}</strong>${formatInlineText(content.slice(colonIdx + 1))}`;
+        } else {
+          bodyHtml = formatInlineText(content);
+        }
+
+        p.innerHTML = `<span class="absolute left-2.5 top-0 font-bold text-neutral-400">-</span><span>${bodyHtml}</span>`;
+        return p;
+      }
+
+      const numMatch = trimmed.match(/^((?:\d+단계\.|\d+\)|\d+\.|[①②③④⑤⑥⑦⑧⑨⑩])\s*)(.*)$/);
+      if (numMatch) {
+        const prefix = numMatch[1];
+        const restAll = numMatch[2];
+        const colonIdx = restAll.indexOf(":");
+        const p = document.createElement("p");
+        p.className = inReferenceBox ? "text-amber-950/95" : "text-slate-800";
+
+        if (colonIdx > 0 && colonIdx <= 52) {
+          p.innerHTML = `<strong class="font-bold text-slate-900">${escapeHtml(prefix)}${formatInlineText(restAll.slice(0, colonIdx + 1))}</strong>${formatInlineText(restAll.slice(colonIdx + 1))}`;
+        } else {
+          p.innerHTML = `<strong class="font-bold text-slate-900">${escapeHtml(prefix)}</strong>${formatInlineText(restAll)}`;
+        }
+        return p;
+      }
+
+      const colonIdx = trimmed.indexOf(":");
+      const p = document.createElement("p");
+      p.className = inReferenceBox ? "text-amber-950/95" : "text-slate-800";
+
+      if (!inReferenceBox && trimmed.length <= 28 && !/[.?!)]$/.test(trimmed) && colonIdx === -1) {
+        p.className = "mt-3 font-extrabold text-neutral-900 border-l-[3px] border-[#E60012] pl-2.5";
+        p.innerHTML = formatInlineText(trimmed);
+        return p;
+      }
+
+      if (colonIdx > 0 && colonIdx <= 40 && !trimmed.startsWith("http")) {
+        p.innerHTML = `<strong class="font-bold text-slate-900">${formatInlineText(trimmed.slice(0, colonIdx + 1))}</strong>${formatInlineText(trimmed.slice(colonIdx + 1))}`;
+      } else {
+        p.innerHTML = formatInlineText(trimmed);
+      }
+      return p;
+    }
+
+    function renderAnswerBody(question) {
+      const body = document.getElementById("answerBody");
+      if (!body) return;
+
+      if (question && question.type === "knots_guide") {
+        renderKnotsGuide(body, question);
+        return;
+      }
+
+      body.className = `space-y-2.5 text-slate-800 answer-scale-${state.fontScale}`;
+      body.innerHTML = "";
+
+      if (!question || !question.answer) {
+        const emptyTitle = isResourceMode() ? "등록된 자료 내용이 없습니다" : "모의문제 답안 준비 중입니다";
+        const emptyDesc = isResourceMode()
+          ? "resources.js에 자료 내용을 추가하면 자동 표시됩니다."
+          : "data.js의 EMBEDDED_VERBATIM_ANSWERS에 해당 문항 답안을 추가하면 자동 표시됩니다.";
+        body.innerHTML = `
+          <div class="rounded-2xl bg-neutral-50 border border-neutral-200 p-6 text-center space-y-2">
+            <div class="text-sm font-bold text-neutral-700">${emptyTitle}</div>
+            <p class="text-xs text-neutral-500">${emptyDesc}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const lines = question.answer.split("\n");
+      const bulletCounterRef = { count: 0 };
+
+      const refStartIdx = lines.findIndex((ln) => ln.trim().startsWith("[참고]"));
+      const mainLines = refStartIdx >= 0 ? lines.slice(0, refStartIdx) : lines;
+      const refLines = refStartIdx >= 0 ? lines.slice(refStartIdx) : [];
+
+      for (const rawLine of mainLines) {
+        const el = renderLineElement(rawLine, false, bulletCounterRef);
+        if (el) body.appendChild(el);
+      }
+
+      if (refLines.length > 0) {
+        const refBox = document.createElement("div");
+        refBox.className = "mt-5 rounded-2xl bg-amber-50 border border-amber-200/90 p-4 sm:p-5 space-y-2 shadow-sm";
+
+        const firstLine = refLines[0].trim();
+        const firstRest = firstLine.replace(/^\[참고\]\s*/, "");
+
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex items-center gap-2";
+        headerRow.innerHTML = `
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-200/80 text-amber-950 text-xs font-extrabold tracking-tight">참고</span>
+        `;
+        refBox.appendChild(headerRow);
+
+        if (firstRest) {
+          const firstEl = renderLineElement(firstRest, true, bulletCounterRef);
+          if (firstEl) refBox.appendChild(firstEl);
+        }
+
+        for (let i = 1; i < refLines.length; i++) {
+          const el = renderLineElement(refLines[i], true, bulletCounterRef);
+          if (el) refBox.appendChild(el);
+        }
+
+        body.appendChild(refBox);
+      }
+    }
+
+    // =========================================================================
+    // 5. 화면 렌더링 (홈 / 탭 / 일체형 목록 / 상세 카드 / 단순 통합 검색)
+    // =========================================================================
+    function renderHomeView() {
+      const homeList = document.getElementById("homeCommonList");
+      if (homeList) {
+        homeList.innerHTML = "";
+        SAFE_GUIDELINES.forEach((line, index) => {
+          const row = document.createElement("div");
+          row.className = "flex items-start gap-3 p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200/80";
+          row.innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-neutral-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${index + 1}</span>
+            <p class="text-sm sm:text-base text-neutral-800 font-medium leading-relaxed">${escapeHtml(line)}</p>
+          `;
+          homeList.appendChild(row);
+        });
+      }
+
+      const emPast = QUESTIONS.emergency_past.length;
+      const emMock = QUESTIONS.emergency_mock.length;
+      const rePast = QUESTIONS.rescue_past.length;
+      const reMock = QUESTIONS.rescue_mock.length;
+      const resCount = QUESTIONS.resources.length;
+
+      document.getElementById("homeEmergencyTotal").textContent = `PART 1 · 총 ${emPast + emMock}문항`;
+      document.getElementById("homeEmergencySub").textContent = `기출문제 ${emPast}문항 · 모의문제 ${emMock}문항`;
+      document.getElementById("homeRescueTotal").textContent = `PART 2 · 총 ${rePast + reMock}문항`;
+      document.getElementById("homeRescueSub").textContent = `기출문제 ${rePast}문항 · 모의문제 ${reMock}문항`;
+      document.getElementById("homeResourcesTotal").textContent = `총 ${resCount}개 자료`;
+      document.getElementById("homeResourcesSub").textContent =
+        QUESTIONS.resources.map((r) => r.title).join(" · ") || "로프 매듭법 등 학습 참고 자료";
+    }
+
+    function renderCommonModal() {
+      const modalBody = document.getElementById("commonModalBody");
+      if (!modalBody) return;
+      modalBody.innerHTML = "";
+      SAFE_GUIDELINES.forEach((line, index) => {
+        const row = document.createElement("div");
+        row.className = "flex items-start gap-3 p-3 rounded-xl bg-neutral-50 border border-neutral-200/80";
+        row.innerHTML = `
+          <span class="w-6 h-6 rounded-full bg-[#E60012] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${index + 1}</span>
+          <p class="text-sm sm:text-base text-neutral-800 leading-relaxed">${escapeHtml(line)}</p>
+        `;
+        modalBody.appendChild(row);
+      });
+    }
+
+    function renderSearchModal() {
+      const resultArea = document.getElementById("searchResultArea");
+      const listEl = document.getElementById("searchResultList");
+      const countEl = document.getElementById("searchResultCount");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (!resultArea || !listEl || !countEl) return;
+
+      const qLower = state.searchQuery.trim().toLowerCase();
+      clearBtn.classList.toggle("hidden", !qLower);
+
+      if (!qLower) {
+        resultArea.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      const filtered = ALL_SEARCH_ENTRIES.filter((entry) => entry.searchBlob.includes(qLower));
+
+      resultArea.classList.remove("hidden");
+      countEl.textContent = `검색 결과 ${filtered.length}건`;
+      listEl.innerHTML = "";
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="py-8 text-center text-sm text-neutral-500 font-medium">
+            일치하는 검색 결과가 없습니다.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((entry) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left p-3 rounded-xl border border-neutral-200 bg-white hover:border-[#E60012] hover:bg-[#fff5f6]/60 transition flex items-start justify-between gap-2.5 cursor-pointer";
+        btn.innerHTML = `
+          <span class="min-w-0 block space-y-1">
+            <span class="inline-flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                entry.part === "resources"
+                  ? "bg-[#fff5f6] text-[#E60012] border border-[#E60012]/30"
+                  : entry.part === "emergency"
+                    ? "bg-neutral-900 text-white"
+                    : "bg-neutral-200 text-neutral-800"
+              }">${escapeHtml(entry.badge)}</span>
+              <span class="text-xs font-extrabold text-[#E60012]">${escapeHtml(entry.numText)}</span>
+            </span>
+            <span class="block text-sm font-bold text-neutral-900 leading-snug">${escapeHtml(entry.title)}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => {
+          closeSearchModal();
+          openQuestionDirect(entry.part, entry.sub, entry.siteNum, entry.targetElId);
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
+    function renderViewMode() {
+      const isHome = state.view === "home";
+      document.getElementById("homeView").classList.toggle("hidden", !isHome);
+      document.getElementById("studyNavBar").classList.toggle("hidden", isHome);
+      document.getElementById("studyMain").classList.toggle("hidden", isHome);
+      document.getElementById("goHomeBtn").classList.toggle("hidden", isHome);
+      document.getElementById("openCommonBtn").classList.toggle("hidden", isHome);
+    }
+
+    function renderTabs() {
+      const emergencyTotal = QUESTIONS.emergency_past.length + QUESTIONS.emergency_mock.length;
+      const rescueTotal = QUESTIONS.rescue_past.length + QUESTIONS.rescue_mock.length;
+      const resourcesTotal = QUESTIONS.resources.length;
+      document.getElementById("count-emergency").textContent = emergencyTotal;
+      document.getElementById("count-rescue").textContent = rescueTotal;
+      document.getElementById("count-resources").textContent = resourcesTotal;
+
+      const primarySpecs = [
+        { id: "primary-emergency", countId: "count-emergency", part: "emergency" },
+        { id: "primary-rescue", countId: "count-rescue", part: "rescue" },
+        { id: "primary-resources", countId: "count-resources", part: "resources" }
+      ];
+
+      primarySpecs.forEach(({ id, countId, part }) => {
+        const btn = document.getElementById(id);
+        const badge = document.getElementById(countId);
+        const active = state.primaryPart === part;
+        btn.setAttribute("aria-selected", String(active));
+        if (active) {
+          btn.className = "flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-neutral-900 text-white shadow-sm transition cursor-pointer";
+          badge.className = "px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#E60012] text-white";
+        } else {
+          btn.className = "flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-neutral-100 text-neutral-600 hover:bg-neutral-200/80 transition cursor-pointer";
+          badge.className = "px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-white text-neutral-500 border border-neutral-200";
+        }
+      });
+
+      const subTabBar = document.getElementById("subTabBar");
+      const inResources = isResourceMode();
+      subTabBar.classList.toggle("hidden", inResources);
+
+      if (!inResources) {
+        const pastCount = QUESTIONS[`${state.primaryPart}_past`].length;
+        const mockCount = QUESTIONS[`${state.primaryPart}_mock`].length;
+        document.getElementById("count-sub-past").textContent = pastCount;
+        document.getElementById("count-sub-mock").textContent = mockCount;
+
+        const subSpecs = [
+          { id: "sub-past", countId: "count-sub-past", sub: "past" },
+          { id: "sub-mock", countId: "count-sub-mock", sub: "mock" }
+        ];
+
+        subSpecs.forEach(({ id, countId, sub }) => {
+          const btn = document.getElementById(id);
+          const badge = document.getElementById(countId);
+          const active = state.subType === sub;
+          btn.setAttribute("aria-selected", String(active));
+          if (active) {
+            btn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-[#E60012] bg-[#fff5f6] text-[#E60012] transition cursor-pointer";
+            badge.className = "px-1.5 py-0.5 rounded-md text-xs font-bold bg-[#E60012] text-white";
+          } else {
+            btn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 transition cursor-pointer";
+            badge.className = "px-1.5 py-0.5 rounded-md text-xs font-bold bg-neutral-100 text-neutral-500";
+          }
+        });
+      }
+
+      const list = getCurrentList();
+      const q = getSelectedQuestion();
+      const toggleLabel = document.getElementById("toggleDrawerLabel");
+      const toggleBtn = document.getElementById("toggleDrawerBtn");
+      const chevron = document.getElementById("toggleDrawerChevron");
+      const emptyLabel = inResources ? "자료 선택" : "문제 선택";
+      toggleLabel.textContent = q ? `${q.siteNum}. ${q.title} (${q.siteNum}/${list.length})` : `${emptyLabel} (0/${list.length})`;
+      toggleBtn.setAttribute("aria-expanded", String(state.drawerOpen));
+      chevron.style.transform = state.drawerOpen ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    function renderDrawer() {
+      const drawer = document.getElementById("questionDrawer");
+      const grid = document.getElementById("questionGrid");
+      drawer.classList.toggle("hidden", !state.drawerOpen);
+      if (!state.drawerOpen) return;
+
+      const list = getCurrentList();
+      const inResources = isResourceMode();
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="col-span-full py-6 text-center text-sm text-neutral-500 font-medium">
+            ${inResources ? "등록된 자료가 없습니다." : "등록된 문제가 없습니다."}
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((item) => {
+        const isSelected = item.siteNum === state.selectedSiteNum;
+        const isStudied = !inResources && state.studiedIds.has(item.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 cursor-pointer ${
+          isSelected
+            ? "bg-[#fff5f6] border-[#E60012] shadow-sm"
+            : "bg-white border-neutral-200 hover:border-neutral-400 hover:bg-neutral-50"
+        }`;
+
+        btn.innerHTML = `
+          <span class="min-w-0 flex items-start gap-2">
+            <span class="shrink-0 w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center ${
+              isSelected ? "bg-[#E60012] text-white" : "bg-neutral-100 text-neutral-700"
+            }">${item.siteNum}</span>
+            <span class="min-w-0 block text-xs sm:text-sm font-bold leading-snug line-clamp-2 ${
+              isSelected ? "text-neutral-900" : "text-neutral-800"
+            }">${escapeHtml(item.title)}</span>
+          </span>
+          ${isStudied ? `<span class="shrink-0 px-1.5 py-0.5 rounded-md bg-neutral-900 text-white text-[10px] font-bold">완료</span>` : ""}
+        `;
+
+        btn.addEventListener("click", () => {
+          state.drawerOpen = false;
+          selectQuestion(item.siteNum);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderStudyControls() {
+      const modeGroup = document.getElementById("studyModeGroup");
+      if (modeGroup) modeGroup.classList.toggle("hidden", isResourceMode());
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        const active = btn.dataset.mode === state.studyMode;
+        btn.className = active
+          ? "mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-neutral-900 shadow-sm ring-1 ring-neutral-200 transition cursor-pointer"
+          : "mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-neutral-500 hover:text-neutral-800 transition cursor-pointer";
+      });
+
+      document.querySelectorAll(".scale-btn").forEach((btn) => {
+        const active = btn.dataset.scale === state.fontScale;
+        btn.className = active
+          ? "scale-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-neutral-900 shadow-sm ring-1 ring-neutral-200 transition cursor-pointer"
+          : "scale-btn px-2.5 py-1 rounded-lg text-xs font-bold text-neutral-500 hover:text-neutral-800 transition cursor-pointer";
+      });
+    }
+
+    function renderDetail() {
+      const list = getCurrentList();
+      const q = getSelectedQuestion();
+      if (!q) return;
+
+      const inResources = isResourceMode();
+      const partLabel = inResources ? "자료실" : (state.primaryPart === "emergency" ? "응급처치" : "구조기술");
+      const subLabel = state.subType === "past" ? "기출문제" : "모의문제";
+
+      document.getElementById("detailBreadcrumbText").textContent = inResources
+        ? `${partLabel} · ${q.siteNum} / ${list.length}`
+        : `${partLabel} · ${subLabel} · ${q.siteNum} / ${list.length}`;
+      document.getElementById("detailTitle").textContent = `${q.siteNum}. ${q.title}`;
+
+      const studiedBtn = document.getElementById("toggleStudiedBtn");
+      const studiedLabel = document.getElementById("toggleStudiedLabel");
+      studiedBtn.classList.toggle("hidden", inResources);
+      if (!inResources) {
+        const isStudied = state.studiedIds.has(q.id);
+        if (isStudied) {
+          studiedBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-neutral-900 bg-neutral-900 text-white transition cursor-pointer";
+          studiedLabel.textContent = "완료됨";
+        } else {
+          studiedBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-neutral-300 bg-white text-neutral-700 hover:border-[#E60012] hover:text-[#E60012] transition cursor-pointer";
+          studiedLabel.textContent = "학습 완료";
+        }
+      }
+
+      // ● 세부 항목 (텍스트 페이지일 때만)
+      const bulletSection = document.getElementById("bulletTopicSection");
+      const bulletTopics = q.type === "knots_guide" ? [] : extractBulletTopics(q.answer);
+      bulletSection.innerHTML = "";
+      if (bulletTopics.length > 0) {
+        bulletSection.classList.remove("hidden");
+        bulletTopics.forEach((topic, idx) => {
+          const itemBtn = document.createElement("button");
+          itemBtn.type = "button";
+          itemBtn.className = "inline-flex items-baseline gap-1.5 text-left text-base sm:text-lg font-bold text-neutral-700 hover:text-[#E60012] transition cursor-pointer group";
+          itemBtn.innerHTML = `<span class="text-[#E60012] text-sm font-black shrink-0">●</span><span class="group-hover:underline underline-offset-4">${escapeHtml(topic)}</span>`;
+          itemBtn.addEventListener("click", () => {
+            if (!inResources && state.studyMode !== "all" && !state.revealedAnswer) {
+              state.revealedAnswer = true;
+              renderVisibility();
+            }
+            const target = document.getElementById(`bullet-topic-${idx}`);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+              target.classList.remove("highlight-pulse");
+              void target.offsetWidth;
+              target.classList.add("highlight-pulse");
+            }
+          });
+          bulletSection.appendChild(itemBtn);
+        });
+      } else {
+        bulletSection.classList.add("hidden");
+      }
+
+      // 키워드 섹션 (자료실에서는 표시하지 않음)
+      const kwSection = document.getElementById("keywordSection");
+      const kwChips = document.getElementById("keywordChips");
+      kwChips.innerHTML = "";
+      if (!inResources && q.type !== "knots_guide" && q.keywords.length > 0) {
+        kwSection.classList.remove("hidden");
+        q.keywords.forEach((kw) => {
+          const chip = document.createElement("span");
+          chip.className = "inline-flex items-center px-3 py-1.5 rounded-xl bg-white border border-neutral-200 text-xs sm:text-sm font-bold text-neutral-800 shadow-sm";
+          chip.textContent = kw;
+          kwChips.appendChild(chip);
+        });
+      } else {
+        kwSection.classList.add("hidden");
+      }
+
+      renderAudioSection(q);
+      renderAnswerBody(q);
+      renderStudyControls();
+      renderVisibility();
+
+      const curIdx = list.findIndex((item) => item.siteNum === q.siteNum);
+      document.getElementById("prevBtn").disabled = curIdx <= 0;
+      document.getElementById("nextBtn").disabled = curIdx < 0 || curIdx >= list.length - 1;
+      document.getElementById("prevBtnLabel").textContent = inResources ? "← 이전 자료" : "← 이전 문제";
+      document.getElementById("nextBtnLabel").textContent = inResources ? "다음 자료 →" : "다음 문제 →";
+      document.getElementById("bottomIndexText").textContent = `${q.siteNum} / ${list.length}`;
+    }
+
+    function renderVisibility() {
+      const q = getSelectedQuestion();
+      const inResources = isResourceMode();
+      const hasKeywords = !inResources && q && q.type !== "knots_guide" && q.keywords.length > 0;
+
+      const hideKeywords = !inResources && hasKeywords && state.studyMode === "hide-all" && !state.revealedKeywords;
+      const hideAnswer = !inResources && (state.studyMode === "keyword-only" || state.studyMode === "hide-all") && !state.revealedAnswer;
+
+      const kwCover = document.getElementById("keywordCoverBtn");
+      const kwChips = document.getElementById("keywordChips");
+      if (hasKeywords) {
+        kwCover.classList.toggle("hidden", !hideKeywords);
+        kwChips.classList.toggle("hidden", hideKeywords);
+      }
+
+      const ansCover = document.getElementById("answerCoverBtn");
+      const ansBody = document.getElementById("answerBody");
+      ansCover.classList.toggle("hidden", !hideAnswer);
+      ansBody.classList.toggle("hidden", hideAnswer);
+    }
+
+    function renderAll() {
+      renderViewMode();
+      if (state.view === "home") {
+        renderHomeView();
+      } else {
+        renderTabs();
+        renderDrawer();
+        renderDetail();
+      }
+    }
+
+    // =========================================================================
+    // 6. 사용자 액션 및 이벤트 바인딩
+    // =========================================================================
+    function openStudyPart(part, sub = "past") {
+      openQuestionDirect(part, sub, 1, null);
+    }
+
+    function openQuestionDirect(part, sub, siteNum, targetElId = null) {
+      stopAudioPlayback(true);
+      state.view = "study";
+      state.primaryPart = part;
+      if (part !== "resources" && (sub === "past" || sub === "mock")) {
+        state.subType = sub;
+      }
+      state.selectedSiteNum = siteNum;
+      state.drawerOpen = false;
+      state.audioSectionOpen = false;
+      state.knotFilter = "all";
+      state.revealedKeywords = false;
+      state.revealedAnswer = false;
+      renderAll();
+
+      if (targetElId) {
+        setTimeout(() => {
+          const target = document.getElementById(targetElId);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            target.classList.remove("highlight-pulse");
+            void target.offsetWidth;
+            target.classList.add("highlight-pulse");
+          }
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goHome() {
+      stopAudioPlayback(true);
+      state.view = "home";
+      state.drawerOpen = false;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectQuestion(siteNum) {
+      stopAudioPlayback(true);
+      state.selectedSiteNum = siteNum;
+      state.audioSectionOpen = false;
+      state.knotFilter = "all";
+      state.revealedKeywords = false;
+      state.revealedAnswer = false;
+      renderTabs();
+      renderDrawer();
+      renderDetail();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepQuestion(delta) {
+      const list = getCurrentList();
+      const idx = list.findIndex((item) => item.siteNum === state.selectedSiteNum);
+      if (idx < 0) return;
+      const next = list[idx + delta];
+      if (next) selectQuestion(next.siteNum);
+    }
+
+    function openSearchModal() {
+      const modal = document.getElementById("searchModal");
+      const input = document.getElementById("searchInput");
+      renderSearchModal();
+      modal.classList.remove("hidden");
+      setTimeout(() => input && input.focus(), 30);
+    }
+
+    function closeSearchModal() {
+      document.getElementById("searchModal").classList.add("hidden");
+    }
+
+    function bindEvents() {
+      document.getElementById("goHomeLogoBtn").addEventListener("click", goHome);
+      document.getElementById("goHomeBtn").addEventListener("click", goHome);
+
+      document.getElementById("homeSelectEmergencyBtn").addEventListener("click", () => openStudyPart("emergency", "past"));
+      document.getElementById("homeSelectRescueBtn").addEventListener("click", () => openStudyPart("rescue", "past"));
+      document.getElementById("homeSelectResourcesBtn").addEventListener("click", () => openStudyPart("resources"));
+
+      document.getElementById("primary-emergency").addEventListener("click", () => {
+        if (state.primaryPart !== "emergency") openStudyPart("emergency", state.subType);
+      });
+      document.getElementById("primary-rescue").addEventListener("click", () => {
+        if (state.primaryPart !== "rescue") openStudyPart("rescue", state.subType);
+      });
+      document.getElementById("primary-resources").addEventListener("click", () => {
+        if (state.primaryPart !== "resources") openStudyPart("resources");
+      });
+
+      document.getElementById("sub-past").addEventListener("click", () => {
+        if (state.subType !== "past") openStudyPart(state.primaryPart, "past");
+      });
+      document.getElementById("sub-mock").addEventListener("click", () => {
+        if (state.subType !== "mock") openStudyPart(state.primaryPart, "mock");
+      });
+
+      document.getElementById("toggleDrawerBtn").addEventListener("click", () => {
+        state.drawerOpen = !state.drawerOpen;
+        renderTabs();
+        renderDrawer();
+      });
+
+      document.getElementById("toggleAudioSectionBtn").addEventListener("click", () => {
+        state.audioSectionOpen = !state.audioSectionOpen;
+        renderAudioSection(getSelectedQuestion());
+      });
+
+      document.getElementById("openSearchBtn").addEventListener("click", openSearchModal);
+      document.getElementById("closeSearchModal").addEventListener("click", closeSearchModal);
+      document.getElementById("searchModal").addEventListener("click", (e) => {
+        if (e.target.id === "searchModal") closeSearchModal();
+      });
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value || "";
+        renderSearchModal();
+      });
+      document.getElementById("clearSearchBtn").addEventListener("click", () => {
+        state.searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        renderSearchModal();
+        document.getElementById("searchInput").focus();
+      });
+
+      document.getElementById("closePhotoLightbox").addEventListener("click", closePhotoLightbox);
+      document.getElementById("photoLightboxModal").addEventListener("click", (e) => {
+        if (e.target.id === "photoLightboxModal") closePhotoLightbox();
+      });
+
+      document.getElementById("toggleStudiedBtn").addEventListener("click", () => {
+        const q = getSelectedQuestion();
+        if (!q || isResourceMode()) return;
+        if (state.studiedIds.has(q.id)) {
+          state.studiedIds.delete(q.id);
+        } else {
+          state.studiedIds.add(q.id);
+        }
+        saveStudied();
+        renderDetail();
+        renderDrawer();
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.studyMode = btn.dataset.mode;
+          state.revealedKeywords = false;
+          state.revealedAnswer = false;
+          savePrefs();
+          renderStudyControls();
+          renderVisibility();
+        });
+      });
+
+      document.querySelectorAll(".scale-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fontScale = btn.dataset.scale;
+          savePrefs();
+          renderStudyControls();
+          renderAnswerBody(getSelectedQuestion());
+        });
+      });
+
+      document.getElementById("keywordCoverBtn").addEventListener("click", () => {
+        state.revealedKeywords = true;
+        renderVisibility();
+      });
+      document.getElementById("answerCoverBtn").addEventListener("click", () => {
+        state.revealedAnswer = true;
+        renderVisibility();
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => stepQuestion(-1));
+      document.getElementById("nextBtn").addEventListener("click", () => stepQuestion(1));
+
+      const openModal = () => {
+        renderCommonModal();
+        document.getElementById("commonModal").classList.remove("hidden");
+      };
+      const closeModal = () => {
+        document.getElementById("commonModal").classList.add("hidden");
+      };
+      document.getElementById("openCommonBtn").addEventListener("click", openModal);
+      document.getElementById("closeCommonModal").addEventListener("click", closeModal);
+      document.getElementById("closeCommonModalFooter").addEventListener("click", closeModal);
+      document.getElementById("commonModal").addEventListener("click", (e) => {
+        if (e.target.id === "commonModal") closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (e.key === "Escape") {
+          closeModal();
+          closeSearchModal();
+          closePhotoLightbox();
+          if (state.drawerOpen) {
+            state.drawerOpen = false;
+            renderTabs();
+            renderDrawer();
+          }
+          return;
+        }
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        const modalOpen =
+          !document.getElementById("searchModal").classList.contains("hidden") ||
+          !document.getElementById("commonModal").classList.contains("hidden") ||
+          !document.getElementById("photoLightboxModal").classList.contains("hidden");
+        if (modalOpen || state.view !== "study") return;
+        if (e.key === "ArrowLeft") stepQuestion(-1);
+        if (e.key === "ArrowRight") stepQuestion(1);
+      });
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => getKoreanVoice();
+      }
+
+      window.addEventListener("beforeunload", () => stopAudioPlayback(true));
+    }
+
+    function init() {
+      try {
+        if (!HAS_DATA) {
+          document.getElementById("dataErrorBanner").classList.remove("hidden");
+        }
+        loadPersistedState();
+        bindEvents();
+        renderAll();
+      } catch (err) {
+        console.error("초기화 오류:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
