@@ -1,0 +1,5 @@
+학습폴더/
+├── index.html                   (화면 및 전체 기능 코드)
+├── data.js                      (공통적용사항 + 92문항 목록 + 원문 답안)
+├── emergency_past_1_oral.wav    (선택: 구술답변 음성, 기존 한글 파일명도 자동 호환)
+└── emergency_past_1_mock.wav    (선택: 모의강의 음성, 기존 한글 파일명도 자동 호환)
